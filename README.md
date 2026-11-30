@@ -14,16 +14,17 @@ Portal web oficial del **I Rally & Concentración Histórica Classic Motor**, di
 ## Sistema Visual · Regularidad Clásica (Manual de identidad · Ed. I)
 
 - **Paleta cromática de 5 colores + acabado cromado**:
-  - Marfil `#EEE8DC` (52% — fondo de página y esfera analógica)
-  - Verde carreras `#1F3B2D` (26% — cabecera, acciones principales y tarjetas de tramo)
-  - Tinta `#141816` (12% — tipografía principal, _tripmaster_ digital y pie institucional)
-  - Cuero coñac `#A36A3A` (6% — etiquetas, foco accesible `:focus-visible`, costuras y fila líder al 10%)
-  - Burdeos `#6B1F2A` (4% — penalizaciones, alertas, seguimiento en directo y aguja del cronómetro)
-  - Tolerancias y filetes: `#9EC7A8` (`<= ±0,5 s`), `#E3A0A8` (`> ±0,5 s`), `rgba(20, 24, 22, 0.14)` y degradado cromado metálico de 5 paradas restringido a filetes de `2–3 px`, biseles y botones secundarios.
-- **Tipografía**: `Bodoni Moda` (titulares, dorsales y cursiva emocional en tramos/citas), `Barlow` (cuerpo) y `Barlow Condensed` (etiquetas mayúsculas y botones), con numerales `tabular-nums lining-nums` en toda cifra técnica y alineación derecha en tablas.
+  - Verde carreras `#1F3B2D` (45% — fondo general de página, cabecera y portada)
+  - Marfil `#EEE8DC` (30% — hojas de lectura como formularios, fichas y tablas, y texto sobre verde)
+  - Tinta `#141816` (15% — texto sobre hoja, _tripmaster_, tarjetas de tramo y pie institucional)
+  - Cuero coñac `#A36A3A` (6% — foco accesible sobre marfil `:focus-visible`, fila líder al 10% y bisel del logotipo)
+  - Burdeos `#6B1F2A` (4% — seguimiento en directo, alertas, penalizaciones, aguja del cronómetro y página `404`)
+  - Tolerancias y filetes: `#9EC7A8` (`<= ±0,5 s`), `#E3A0A8` (`> ±0,5 s`), `rgba(20, 24, 22, 0.14)` y degradado cromado metálico de 5 paradas restringido a filetes de `2–3 px`, biseles, botones secundarios y la franja superior de las tarjetas de tramo.
+- **Sistema de superficies (`--sup-*`)**: el mixin `superficie(...)` asigna fondo, texto, tono suave, acento y color de foco por bloque para que botones, enlaces y campos _carnet de ruta_ adapten su contraste automáticamente sobre verde carreras, hoja marfil, tinta o burdeos.
+- **Tipografía**: familia variable única `Archivo` en tres anchuras — Expanded (`wdth 125`, peso `800`) para titulares y dorsales, normal (`wdth 100`) para cuerpo y controles, y Condensed (`wdth 75`, peso `600`) en caja normal para etiquetas — con numerales `tabular-nums lining-nums` en toda cifra técnica y alineación derecha en tablas.
 - **Biblioteca de componentes Ed. I**:
   - `CuadroInstrumentos` (`src/app/cuadro-instrumentos/`): esfera marfil analógica con aguja burdeos (`cubic-bezier(.4, 2.2, .6, 1)`) + _tripmaster_ digital sobre tinta `#141816`.
-  - Botones (`.boton--primario`, `--secundario`, `--terciario`, `--alerta`), campos sin caja _Carnet de ruta_ (`.campo-carnet`), placas semánticas (`12–16%`), dorsales circulares de `72 px` (`.dorsal-circular`), tarjetas de tramo de 3 columnas (`.tarjeta-tramo`) y tablas de clasificación responsivas (`.tabla-clasificacion`).
+  - Botones adaptativos (`.boton--primario`, `--secundario`, `--terciario`, `--alerta`), campos sin caja _Carnet de ruta_ (`.campo-carnet`), placas semánticas (`12–16%`), dorsales circulares estilo _meatball_ de `72 px` (`.dorsal-circular`) montados sobre la esquina de las fotografías, tarjetas de tramo de 3 columnas (`.tarjeta-tramo`) y tablas de clasificación responsivas (`.tabla-clasificacion`).
 
 ---
 

@@ -1,19 +1,29 @@
 <section class="pagina" aria-labelledby="titulo-guia">
   <header class="pagina__cabecera">
-    <p class="pagina__etiqueta">{{ cabecera.etiquetaTecnica }}</p>
     <h1 id="titulo-guia" class="pagina__titulo">{{ cabecera.titulo }}</h1>
     <p class="pagina__descripcion">{{ cabecera.subtitulo }}</p>
   </header>
 
   <section class="guia__bloque" aria-labelledby="titulo-paleta">
     <h2 id="titulo-paleta" class="guia__subtitulo">
-      Paleta Cromática: Cinco Colores y Acabado Cromado
+      Paleta cromática: cinco colores y acabado cromado
     </h2>
+
+    <div class="guia__barra" aria-hidden="true">
+      @for (color of paleta; track color.hex) {
+        <span
+          class="guia__barra-segmento"
+          [style.flex-grow]="color.peso"
+          [style.background-color]="color.hex"
+        ></span>
+      }
+    </div>
+
     <div class="pagina__grid">
       @for (color of paleta; track color.hex) {
         <article class="marco-sobrio guia__color">
           <div class="guia__muestra" [style.background-color]="color.hex" aria-hidden="true"></div>
-          <p class="etiqueta-ed1 numero-tabular">{{ color.rol }} · {{ color.proporcion }}</p>
+          <p class="etiqueta-ed1 numero-tabular">{{ color.rol }}, {{ color.proporcion }}</p>
           <h3 class="guia__nombre">{{ color.nombre }}</h3>
           <p class="guia__hex numero-tabular">{{ color.hex }}</p>
           <p class="guia__nota">{{ color.uso }}</p>
@@ -21,11 +31,11 @@
       }
       <article class="marco-sobrio guia__color">
         <div class="guia__muestra-cromo" aria-hidden="true"></div>
-        <p class="etiqueta-ed1">Acabado metálico · 5 paradas</p>
+        <p class="etiqueta-ed1">Acabado metálico, 5 paradas</p>
         <h3 class="guia__nombre">Cromo cepillado</h3>
         <p class="guia__nota">
-          Uso permitido en filetes de 2–3 px, biseles y botones secundarios. Prohibido en grandes
-          fondos o bajo texto extenso.
+          Uso permitido en filetes de 2–3 px, biseles, botones secundarios y franja superior de
+          tramos. Prohibido en grandes fondos o bajo texto extenso.
         </p>
       </article>
     </div>
@@ -45,7 +55,7 @@
   </section>
 
   <section class="guia__bloque" aria-labelledby="titulo-firma">
-    <h2 id="titulo-firma" class="guia__subtitulo">Elemento Firma: Cuadro de Instrumentos</h2>
+    <h2 id="titulo-firma" class="guia__subtitulo">Elemento firma: cuadro de instrumentos</h2>
     <div class="marco-sobrio">
       <app-cuadro-instrumentos />
     </div>
@@ -53,7 +63,7 @@
 
   <section class="guia__bloque" aria-labelledby="titulo-tipografia">
     <h2 id="titulo-tipografia" class="guia__subtitulo">
-      Tipografía: Rótulo de Carrocero, Cifra de Instrumento
+      Tipografía: Archivo variable en tres anchuras
     </h2>
     <div class="marco-sobrio guia__lista-tipo">
       @for (item of escalaTipografica; track item.nivel) {
@@ -69,37 +79,47 @@
   </section>
 
   <section class="guia__bloque" aria-labelledby="titulo-componentes">
-    <h2 id="titulo-componentes" class="guia__subtitulo">Biblioteca de Componentes Ed. I</h2>
+    <h2 id="titulo-componentes" class="guia__subtitulo">Biblioteca de componentes</h2>
     <div class="pagina__grid">
-      <article class="marco-sobrio guia__mitad">
-        <p class="etiqueta-ed1">CUATRO VARIANTES DE BOTÓN Y ESTADOS (BARLOW CONDENSED · 13PX)</p>
+      <article class="guia__mitad guia__panel-verde">
+        <p class="etiqueta-ed1">Cuatro variantes de botón y estado disabled (sobre verde)</p>
         <div class="guia__fila-controles">
           <a class="boton boton--primario" routerLink="/inicio">Primario</a>
-          <a class="boton boton--secundario" routerLink="/catalogo">Secundario Cromado</a>
-          <a class="boton boton--terciario" routerLink="/itinerario">Terciario Línea</a>
-          <a class="boton boton--alerta" routerLink="/itinerario/recorrido">Alerta / Directo</a>
+          <a class="boton boton--secundario" routerLink="/catalogo">Secundario cromado</a>
+          <a class="boton boton--terciario" routerLink="/itinerario">Terciario línea</a>
+          <a class="boton boton--alerta" routerLink="/itinerario/recorrido">Alerta / directo</a>
           <button type="button" class="boton boton--primario" disabled>Deshabilitado</button>
+        </div>
+
+        <div class="marco-sobrio guia__subpanel">
+          <p class="etiqueta-ed1">Botones sobre hoja marfil (adaptación por superficie)</p>
+          <div class="guia__fila-controles">
+            <a class="boton boton--primario" routerLink="/inicio">Primario en hoja</a>
+            <a class="boton boton--terciario" routerLink="/itinerario">Terciario en hoja</a>
+          </div>
         </div>
 
         <hr class="filete-cromo" aria-hidden="true" />
 
-        <p class="etiqueta-ed1">PLACAS SEMÁNTICAS (12–16%) Y DORSALES CIRCULARES (72PX)</p>
-        <div class="guia__fila-controles">
-          <span class="placa-semantica placa-semantica--verde">VERIFICADO</span>
-          <span class="placa-semantica placa-semantica--cuero">LÍDER PROVISIONAL</span>
-          <span class="placa-semantica placa-semantica--burdeos">PENALIZACIÓN +0,9 S</span>
-        </div>
-        <div class="guia__fila-controles">
-          <span class="dorsal-circular" aria-label="Dorsal 14">14</span>
-          <span class="dorsal-circular dorsal-circular--burdeos" aria-label="Dorsal 27">27</span>
+        <div class="marco-sobrio guia__subpanel">
+          <p class="etiqueta-ed1">Placas semánticas y dorsales</p>
+          <div class="guia__fila-controles">
+            <span class="placa-semantica placa-semantica--verde">Verificado</span>
+            <span class="placa-semantica placa-semantica--cuero">Líder provisional</span>
+            <span class="placa-semantica placa-semantica--burdeos">Penalización +0,9 s</span>
+          </div>
+          <div class="guia__fila-controles">
+            <span class="dorsal-circular" aria-label="Dorsal 14">14</span>
+            <span class="dorsal-circular dorsal-circular--burdeos" aria-label="Dorsal 27">27</span>
+          </div>
         </div>
       </article>
 
       <article class="marco-sobrio guia__mitad">
-        <p class="etiqueta-ed1">FORMULARIOS · ESTÉTICA CARNET DE RUTA</p>
+        <p class="etiqueta-ed1">Formularios: carnet de ruta</p>
         <div class="guia__campos">
           <div class="campo-carnet">
-            <label class="campo-carnet__etiqueta" for="guia-piloto">PILOTO TITULAR</label>
+            <label class="campo-carnet__etiqueta" for="guia-piloto">Piloto titular</label>
             <input
               id="guia-piloto"
               class="campo-carnet__entrada"
@@ -108,7 +128,7 @@
             />
           </div>
           <div class="campo-carnet">
-            <label class="campo-carnet__etiqueta" for="guia-dorsal">DORSAL ASIGNADO</label>
+            <label class="campo-carnet__etiqueta" for="guia-dorsal">Dorsal asignado</label>
             <input
               id="guia-dorsal"
               class="campo-carnet__entrada numero-tabular"
@@ -121,22 +141,22 @@
         <div class="tarjeta-tramo">
           <div class="tarjeta-tramo__cabecera">
             <div>
-              <p class="tarjeta-tramo__codigo">TC-03 · SECTOR MONTAÑA</p>
+              <p class="tarjeta-tramo__codigo">TC-03</p>
               <h3 class="tarjeta-tramo__titulo">Puerto de Navacerrada</h3>
             </div>
-            <span class="tarjeta-tramo__estado">EN CONTROL</span>
+            <span class="tarjeta-tramo__estado">En control</span>
           </div>
           <div class="tarjeta-tramo__metricas">
             <div>
-              <p class="tarjeta-tramo__etiqueta">DISTANCIA</p>
+              <p class="tarjeta-tramo__etiqueta">Distancia</p>
               <p class="tarjeta-tramo__dato">18.40 km</p>
             </div>
             <div>
-              <p class="tarjeta-tramo__etiqueta">MEDIA</p>
+              <p class="tarjeta-tramo__etiqueta">Media</p>
               <p class="tarjeta-tramo__dato">42.0 km/h</p>
             </div>
             <div>
-              <p class="tarjeta-tramo__etiqueta">CONTROLES</p>
+              <p class="tarjeta-tramo__etiqueta">Controles</p>
               <p class="tarjeta-tramo__dato">04</p>
             </div>
           </div>
@@ -144,7 +164,7 @@
       </article>
 
       <article class="marco-sobrio guia__completo">
-        <p class="etiqueta-ed1">TABLA DE CLASIFICACIÓN · LÍDER CON TINTE CUERO 10%</p>
+        <p class="etiqueta-ed1">Tabla de clasificación: líder con tinte cuero 10%</p>
         <table class="tabla-clasificacion" aria-label="Clasificación de muestra Ed. I">
           <thead class="tabla-clasificacion__cabecera">
             <tr class="tabla-clasificacion__fila">
@@ -162,26 +182,26 @@
                 [class.tabla-clasificacion__lider]="fila.esLider"
               >
                 <td class="tabla-clasificacion__celda tabla-clasificacion__num">
-                  <span class="tabla-clasificacion__movil">POS.</span>
+                  <span class="tabla-clasificacion__movil">Pos.</span>
                   {{ fila.posicion }}
                 </td>
                 <td class="tabla-clasificacion__celda tabla-clasificacion__num">
-                  <span class="tabla-clasificacion__movil">DORSAL</span>
+                  <span class="tabla-clasificacion__movil">Dorsal</span>
                   {{ fila.dorsal }}
                 </td>
                 <td class="tabla-clasificacion__celda">
-                  <span class="tabla-clasificacion__movil">EQUIPO</span>
+                  <span class="tabla-clasificacion__movil">Equipo</span>
                   {{ fila.equipo }}
                 </td>
                 <td class="tabla-clasificacion__celda">
-                  <span class="tabla-clasificacion__movil">VEHÍCULO</span>
+                  <span class="tabla-clasificacion__movil">Vehículo</span>
                   {{ fila.vehiculo }}
                 </td>
                 <td
                   class="tabla-clasificacion__celda tabla-clasificacion__num"
                   [class.tabla-clasificacion__penalizacion]="fila.penalizado"
                 >
-                  <span class="tabla-clasificacion__movil">DESVIACIÓN</span>
+                  <span class="tabla-clasificacion__movil">Desviación</span>
                   {{ fila.desviacion }}
                 </td>
               </tr>

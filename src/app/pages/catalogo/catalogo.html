@@ -1,38 +1,27 @@
 <section class="pagina" aria-labelledby="titulo-catalogo">
   <header class="pagina__cabecera">
-    <p class="pagina__etiqueta">{{ cabecera.etiquetaTecnica }}</p>
     <h1 id="titulo-catalogo" class="pagina__titulo">{{ cabecera.titulo }}</h1>
     <p class="pagina__descripcion">{{ cabecera.subtitulo }}</p>
   </header>
 
   @if (estadoCarga() === 'cargando') {
     <article class="marco-sobrio" aria-live="polite">
-      <p class="etiqueta-ed1">PARQUE CERRADO · CONSULTANDO REGISTRO</p>
-      <p class="catalogo__resumen">
-        Cargando la relación oficial de dorsales admitidos desde el archivo local.
-      </p>
+      <p class="catalogo__resumen">Cargando los vehículos admitidos…</p>
     </article>
   } @else if (estadoCarga() === 'error') {
     <article class="panel-directo" role="alert">
-      <p class="etiqueta-ed1">CONTROL TÉCNICO · LECTURA INTERRUMPIDA</p>
-      <p>
-        No se ha podido consultar la relación oficial del parque cerrado. Revise los datos locales o
-        intente acceder de nuevo.
-      </p>
+      <p>No se ha podido leer la lista de vehículos. Recarga la página para volver a intentarlo.</p>
     </article>
   } @else if (muestras().length === 0) {
     <article class="marco-sobrio" aria-live="polite">
-      <p class="etiqueta-ed1">PARQUE CERRADO · SIN REGISTROS</p>
-      <p class="catalogo__resumen">
-        No constan vehículos admitidos en la relación oficial vigente.
-      </p>
+      <p class="catalogo__resumen">Todavía no hay vehículos admitidos.</p>
     </article>
   } @else {
     <section class="marco-sobrio catalogo__filtros" aria-label="Filtros del catálogo de vehículos">
       <div class="catalogo__controles">
         <div class="campo-carnet">
           <label class="campo-carnet__etiqueta" for="catalogo-busqueda">
-            BUSCAR MODELO O DORSAL
+            Buscar modelo o dorsal
           </label>
           <input
             id="catalogo-busqueda"
@@ -45,7 +34,7 @@
         </div>
 
         <div class="campo-carnet">
-          <label class="campo-carnet__etiqueta" for="catalogo-categoria">CATEGORÍA</label>
+          <label class="campo-carnet__etiqueta" for="catalogo-categoria">Categoría</label>
           <select
             id="catalogo-categoria"
             class="campo-carnet__entrada"
@@ -60,7 +49,7 @@
         </div>
 
         <div class="campo-carnet">
-          <label class="campo-carnet__etiqueta" for="catalogo-epoca">ÉPOCA DE FABRICACIÓN</label>
+          <label class="campo-carnet__etiqueta" for="catalogo-epoca">Época de fabricación</label>
           <select
             id="catalogo-epoca"
             class="campo-carnet__entrada"
@@ -77,7 +66,7 @@
 
       <div class="catalogo__barra-estado">
         <p class="etiqueta-ed1 numero-tabular catalogo__contador" aria-live="polite">
-          MOSTRANDO {{ vehiculosFiltrados().length }} DE {{ muestras().length }} DORSALES
+          Mostrando {{ vehiculosFiltrados().length }} de {{ muestras().length }} dorsales
         </p>
 
         @if (hayFiltrosActivos()) {
@@ -90,13 +79,9 @@
 
     @if (vehiculosFiltrados().length === 0) {
       <article class="marco-sobrio catalogo__vacio" aria-live="polite">
-        <p class="etiqueta-ed1">CONTROL DE PARQUE · SIN COINCIDENCIAS</p>
-        <h2 class="catalogo__modelo titulo-cursiva">
-          Ningún dorsal coincide con los criterios seleccionados.
-        </h2>
+        <h2 class="catalogo__modelo">Ningún vehículo coincide con estos filtros.</h2>
         <p class="catalogo__resumen">
-          Ajuste la búsqueda o restablezca los filtros para consultar la relación completa del
-          parque cerrado.
+          Cambia la búsqueda o limpia los filtros para ver la lista completa.
         </p>
         <div class="catalogo__acciones">
           <button type="button" class="boton boton--terciario" (click)="limpiarFiltros()">
@@ -108,50 +93,53 @@
       <div class="pagina__grid">
         @for (vehiculo of vehiculosFiltrados(); track vehiculo.id) {
           <article class="marco-sobrio catalogo__tarjeta">
-            <img
-              class="catalogo__imagen"
-              [src]="vehiculo.imagen"
-              [alt]="vehiculo.imagenAlt"
-              width="640"
-              height="400"
-              loading="lazy"
-            />
+            <div class="catalogo__superior">
+              <div class="catalogo__foto">
+                <img
+                  class="catalogo__imagen"
+                  [src]="vehiculo.imagen"
+                  [alt]="vehiculo.imagenAlt"
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                />
+                <span
+                  class="dorsal-circular catalogo__dorsal"
+                  [class.dorsal-circular--burdeos]="vehiculo.tono === 'burdeos'"
+                  [attr.aria-label]="'Dorsal ' + vehiculo.dorsal"
+                >
+                  {{ vehiculo.dorsal }}
+                </span>
+              </div>
 
-            <div class="catalogo__cabecera-ficha">
-              <span
-                class="dorsal-circular"
-                [class.dorsal-circular--burdeos]="vehiculo.tono === 'burdeos'"
-                [attr.aria-label]="'Dorsal ' + vehiculo.dorsal"
-              >
-                {{ vehiculo.dorsal }}
-              </span>
-              <span
-                class="placa-semantica"
-                [class.placa-semantica--verde]="vehiculo.tono === 'verde'"
-                [class.placa-semantica--burdeos]="vehiculo.tono === 'burdeos'"
-              >
-                {{ vehiculo.categoria }}
-              </span>
-            </div>
-
-            <div class="catalogo__cuerpo">
-              <p class="etiqueta-ed1 numero-tabular">
-                AÑO {{ vehiculo.anio }} · {{ vehiculo.potencia }}
-              </p>
-              <h2 class="catalogo__modelo titulo-cursiva">{{ vehiculo.modelo }}</h2>
-              <p class="catalogo__resumen">{{ vehiculo.resumen }}</p>
+              <div class="catalogo__cuerpo">
+                <p class="etiqueta-ed1 numero-tabular">
+                  {{ vehiculo.anio }}, {{ vehiculo.potencia }}
+                </p>
+                <h2 class="catalogo__modelo">{{ vehiculo.modelo }}</h2>
+                <p class="catalogo__resumen">{{ vehiculo.resumen }}</p>
+                <div class="catalogo__etiqueta-cat">
+                  <span
+                    class="placa-semantica"
+                    [class.placa-semantica--verde]="vehiculo.tono === 'verde'"
+                    [class.placa-semantica--burdeos]="vehiculo.tono === 'burdeos'"
+                  >
+                    {{ vehiculo.categoria }}
+                  </span>
+                </div>
+              </div>
             </div>
 
             <div class="catalogo__acciones">
               <a class="boton boton--primario" [routerLink]="['/catalogo', vehiculo.id]">
-                Ver Ficha Dorsal {{ vehiculo.dorsal }}
+                Ver ficha
               </a>
               <button
                 type="button"
                 class="boton boton--secundario"
                 (click)="abrirDetalle(vehiculo.id)"
               >
-                Abrir por Router
+                Abrir con Router
               </button>
             </div>
           </article>
@@ -161,6 +149,6 @@
   }
 
   <div class="pagina__acciones">
-    <a class="boton boton--terciario" routerLink="/inicio">Regresar a Portada</a>
+    <a class="boton boton--terciario" routerLink="/inicio">Volver a la portada</a>
   </div>
 </section>

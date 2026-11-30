@@ -1,16 +1,29 @@
 @use 'variables' as *;
 
 .guia__bloque {
-  margin-bottom: $space-xl;
+  margin-bottom: $space-2xl;
 }
 
 .guia__subtitulo {
+  @include tipo-titulo;
   margin: 0 0 $space-md;
-  font-family: $font-display;
-  font-size: 32px;
-  font-weight: 500;
-  line-height: 1.1;
-  color: $color-tinta;
+  font-size: clamp(1.5rem, 1rem + 1.5vw, $tipo-36);
+  color: inherit;
+}
+
+.guia__barra {
+  display: flex;
+  height: 16px;
+  width: 100%;
+  margin-bottom: $space-lg;
+  border-radius: $radius-placa;
+  overflow: hidden;
+  border: 1px solid $filete-marfil;
+}
+
+.guia__barra-segmento {
+  display: block;
+  min-width: 16px;
 }
 
 .guia__color {
@@ -48,16 +61,13 @@
 }
 
 .guia__token-muestra {
+  @include tipo-etiqueta;
   display: flex;
   align-items: center;
   padding: $space-xs $space-sm;
   min-height: 40px;
   border: 1px solid $color-filete-tinta;
   border-radius: $radius-placa;
-  font-family: $font-label;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
 }
 
 .guia__token--ok {
@@ -82,28 +92,24 @@
 }
 
 .guia__nombre {
+  @include tipo-titulo;
   margin: 0;
-  font-family: $font-display;
-  font-size: 22px;
-  font-weight: 500;
-  color: $color-tinta;
+  font-size: $tipo-21;
+  color: inherit;
 }
 
 .guia__hex {
   margin: 0;
-  font-family: $font-label;
-  font-size: 14px;
+  font-size: $tipo-14;
   font-weight: 600;
-  letter-spacing: 0.12em;
   color: $color-verde-carreras;
 }
 
 .guia__nota {
   margin: 0;
-  font-size: 14px;
+  font-size: $tipo-14;
   line-height: 1.45;
-  color: $color-tinta;
-  opacity: 0.85;
+  color: var(--sup-suave, #{$tinta-suave});
 }
 
 .guia__lista-tipo {
@@ -126,31 +132,32 @@
 }
 
 .guia__display {
+  @include tipo-display;
   margin: 0;
-  font-family: $font-display;
-  font-size: 40px;
-  font-weight: 500;
-  line-height: 1.05;
+  font-size: clamp(2rem, 1.4rem + 2vw, $tipo-48);
+  color: inherit;
 }
 
 .guia__h2 {
+  @include tipo-titulo;
   margin: 0;
-  font-family: $font-display;
-  font-size: 32px;
-  font-weight: 500;
-  line-height: 1.1;
+  font-size: $tipo-36;
+  color: inherit;
 }
 
 .guia__h3 {
   margin: 0;
-  font-size: 26px;
-  line-height: 1.15;
+  font-size: $tipo-21;
+  font-weight: 600;
+  line-height: 1.2;
+  color: inherit;
 }
 
 .guia__cuerpo {
   margin: 0;
-  font-size: 16px;
+  font-size: $tipo-16;
   line-height: 1.55;
+  color: inherit;
 }
 
 .guia__mitad {
@@ -162,6 +169,16 @@
   @media (min-width: $bp-desktop) {
     grid-column: span 6;
   }
+}
+
+.guia__panel-verde {
+  padding-block: $space-sm;
+}
+
+.guia__subpanel {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
 }
 
 .guia__completo {

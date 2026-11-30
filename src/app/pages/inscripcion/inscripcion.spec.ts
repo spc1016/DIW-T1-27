@@ -111,7 +111,7 @@ describe('Inscripcion', () => {
 
     const resguardo = el.querySelector('.inscripcion__resguardo');
     expect(resguardo).toBeTruthy();
-    expect(resguardo?.textContent).toContain('GUARDADO EN NAVEGADOR');
+    expect(resguardo?.textContent).toContain('Guardado en el navegador');
     expect(resguardo?.textContent).toContain('54');
     expect(resguardo?.textContent).toContain('Manuel Valdés / Clara Serrano');
     expect(resguardo?.textContent).toContain('Porsche 911 Carrera RS 2.7 · 1973');
@@ -163,7 +163,7 @@ describe('Inscripcion', () => {
     fixture.detectChanges();
 
     expect(el.querySelector('.inscripcion__resguardo')?.textContent).toContain(
-      'REGISTRO LOCAL ACTUALIZADO',
+      'Registro local actualizado',
     );
     expect(el.querySelectorAll('.inscripcion__guardado-item').length).toBe(1);
 
@@ -219,7 +219,9 @@ describe('Inscripcion', () => {
     fixture.detectChanges();
 
     expect(el.querySelector('.inscripcion__resguardo')).toBeTruthy();
-    expect(el.querySelector('.inscripcion__resguardo')?.textContent).toContain('SOLO EN SESIÓN');
+    expect(el.querySelector('.inscripcion__resguardo')?.textContent).toContain(
+      'Solo en esta sesión',
+    );
     const alerta = el.querySelector('.inscripcion__aviso-error[role="alert"]');
     expect(alerta).toBeTruthy();
     expect(alerta?.textContent).toContain('almacenamiento local');

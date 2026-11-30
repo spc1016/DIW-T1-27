@@ -199,7 +199,7 @@ describe('App Routes', () => {
     responderMocksPendientes();
     harness.detectChanges();
     expect(harness.routeNativeElement?.querySelectorAll('.catalogo__tarjeta').length).toBe(1);
-    expect(harness.routeNativeElement?.textContent).toContain('MOSTRANDO 1 DE 3 DORSALES');
+    expect(harness.routeNativeElement?.textContent).toContain('Mostrando 1 de 3 dorsales');
 
     await harness.navigateByUrl('/inscripcion');
     responderMocksPendientes();
@@ -225,7 +225,7 @@ describe('App Routes', () => {
     responderMocksPendientes();
     harness.detectChanges();
     const router = TestBed.inject(Router);
-    expect(harness.routeNativeElement?.textContent).toContain('DORSAL 14');
+    expect(harness.routeNativeElement?.textContent).toContain('Dorsal 14');
     expect(harness.routeNativeElement?.textContent).toContain('Porsche 911 Carrera RS 2.7');
     expect(harness.routeNativeElement?.textContent).toContain('210 CV · 2.687 cc');
     expect(harness.routeNativeElement?.textContent).toContain('Chasis serie Touring');
@@ -248,15 +248,15 @@ describe('App Routes', () => {
 
     await pulsarSiguiente();
     expect(router.url).toBe('/catalogo/2');
-    expect(harness.routeNativeElement?.textContent).toContain('DORSAL 27');
+    expect(harness.routeNativeElement?.textContent).toContain('Dorsal 27');
 
     await pulsarSiguiente();
     expect(router.url).toBe('/catalogo/3');
-    expect(harness.routeNativeElement?.textContent).toContain('DORSAL 42');
+    expect(harness.routeNativeElement?.textContent).toContain('Dorsal 42');
 
     await pulsarSiguiente();
     expect(router.url).toBe('/catalogo/1');
-    expect(harness.routeNativeElement?.textContent).toContain('DORSAL 14');
+    expect(harness.routeNativeElement?.textContent).toContain('Dorsal 14');
 
     await harness.navigateByUrl('/catalogo/abc');
     responderMocksPendientes();
@@ -352,7 +352,7 @@ describe('App Routes', () => {
     harness.detectChanges();
 
     expect(harness.routeNativeElement?.textContent).toContain('Renault 8 Gordini');
-    expect(harness.routeNativeElement?.textContent).toContain('MOSTRANDO 4 DE 4 DORSALES');
+    expect(harness.routeNativeElement?.textContent).toContain('Mostrando 4 de 4 dorsales');
     expect(harness.routeNativeElement?.textContent).not.toContain('privado@classicmotor.es');
     expect(harness.routeNativeElement?.textContent).not.toContain('699112233');
 
@@ -361,7 +361,7 @@ describe('App Routes', () => {
     harness.detectChanges();
 
     expect(harness.routeNativeElement?.textContent).toContain('Renault 8 Gordini');
-    expect(harness.routeNativeElement?.textContent).toContain('DORSAL 54');
+    expect(harness.routeNativeElement?.textContent).toContain('Dorsal 54');
     expect(harness.routeNativeElement?.textContent).not.toContain('privado@classicmotor.es');
     expect(harness.routeNativeElement?.textContent).not.toContain('699112233');
   });

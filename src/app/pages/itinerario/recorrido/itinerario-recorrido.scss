@@ -19,24 +19,27 @@
 }
 
 .recorrido__etiqueta-burdeos {
+  @include tipo-etiqueta;
+  margin: 0;
   color: $color-tolerancia-fuera;
 }
 
 .recorrido__titulo {
+  @include tipo-titulo;
   margin: $space-xs 0;
-  font-size: 26px;
-  line-height: 1.15;
-  color: $color-marfil;
+  font-size: $tipo-24;
+  color: inherit;
 }
 
 .recorrido__texto {
   margin: 0;
-  color: $color-marfil;
+  color: var(--sup-suave, #{$marfil-suave});
 }
 
 .recorrido__estado-directo {
-  background-color: $color-tinta;
-  color: $color-tolerancia-fuera;
+  background-color: transparent;
+  border: 2px solid $color-marfil;
+  color: $color-marfil;
 }
 
 .recorrido__mapa-marco {
@@ -49,22 +52,23 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: baseline;
   gap: $space-sm;
 }
 
-.recorrido__mapa-titulo {
-  margin: $space-xs 0 0;
-  font-size: 26px;
-  line-height: 1.15;
-  color: $color-tinta;
+.recorrido__mapa-titulo,
+.recorrido__tabla-titulo {
+  @include tipo-titulo;
+  margin: 0;
+  font-size: $tipo-24;
+  color: inherit;
 }
 
 .recorrido__mapa {
   width: 100%;
   height: auto;
   border: 1px solid $color-filete-tinta;
-  border-radius: $radius-control;
+  border-radius: $radius-placa;
 
   @media (min-width: $bp-wide) {
     max-height: 460px;

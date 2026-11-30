@@ -1,6 +1,5 @@
 <section class="pagina" aria-labelledby="titulo-no-encontrado">
   <header class="pagina__cabecera">
-    <p class="pagina__etiqueta">{{ cabecera.etiquetaTecnica }}</p>
     <h1 id="titulo-no-encontrado" class="pagina__titulo">{{ cabecera.titulo }}</h1>
     <p class="pagina__descripcion">{{ cabecera.subtitulo }}</p>
   </header>
@@ -11,18 +10,12 @@
     </div>
 
     <div class="no-encontrado__cuerpo">
-      <p class="etiqueta-ed1 no-encontrado__etiqueta">AVISO DE COMISARIO · RUTA NO HOMOLOGADA</p>
-      <h2 class="no-encontrado__titulo titulo-cursiva">
-        Regrese al control de salida para continuar la prueba.
-      </h2>
-      <p class="no-encontrado__texto">
-        Verifique la dirección introducida o utilice los accesos siguientes para volver a la portada
-        general.
-      </p>
+      <h2 class="no-encontrado__titulo">Esta dirección no figura en el recorrido.</h2>
+      <p class="no-encontrado__texto">Comprueba la dirección o vuelve a la portada.</p>
       <div class="pagina__acciones">
-        <a class="boton boton--secundario" routerLink="/inicio">Volver a Portada</a>
+        <a class="boton boton--secundario" routerLink="/inicio">Volver a la portada</a>
         <button type="button" class="boton boton--primario" (click)="volverAlInicio()">
-          Ir a Inicio por Router
+          Ir a inicio con Router
         </button>
       </div>
     </div>

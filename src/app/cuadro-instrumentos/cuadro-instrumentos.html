@@ -6,7 +6,7 @@
       [attr.aria-label]="'Cronómetro analógico: ' + lecturaActual().etiqueta"
     >
       <div class="instrumento__esfera-interior">
-        <span class="instrumento__marca">CRONÓMETRO ±0,1 s</span>
+        <span class="instrumento__marca">Cronómetro ±0,1 s</span>
         <span class="instrumento__cero numero-tabular">0.0</span>
         <span
           class="instrumento__aguja"
@@ -21,7 +21,7 @@
 
     <div class="instrumento__tripmaster">
       <div class="instrumento__trip-cabecera">
-        <span class="instrumento__trip-titulo">TRIPMASTER · TRAMO 3</span>
+        <span class="instrumento__trip-titulo">Tripmaster, tramo 3</span>
         <span
           class="instrumento__estado numero-tabular"
           [class.instrumento__estado--ok]="lecturaActual().enTolerancia"
@@ -29,27 +29,27 @@
         >
           {{
             lecturaActual().enTolerancia
-              ? 'DENTRO DE TOLERANCIA (±0,5 s)'
-              : 'FUERA DE TOLERANCIA (> ±0,5 s)'
+              ? 'Dentro de tolerancia (±0,5 s)'
+              : 'Fuera de tolerancia (> ±0,5 s)'
           }}
         </span>
       </div>
 
       <dl class="instrumento__metricas">
         <div class="instrumento__celda">
-          <dt class="instrumento__dt">PARCIAL (KM)</dt>
+          <dt class="instrumento__dt">Parcial (km)</dt>
           <dd class="instrumento__dd numero-tabular">{{ lecturaActual().parcialKm }}</dd>
         </div>
         <div class="instrumento__celda">
-          <dt class="instrumento__dt">MEDIA IMPUESTA (KM/H)</dt>
+          <dt class="instrumento__dt">Media impuesta (km/h)</dt>
           <dd class="instrumento__dd numero-tabular">{{ lecturaActual().mediaImpuesta }}</dd>
         </div>
         <div class="instrumento__celda">
-          <dt class="instrumento__dt">MEDIA REAL (KM/H)</dt>
+          <dt class="instrumento__dt">Media real (km/h)</dt>
           <dd class="instrumento__dd numero-tabular">{{ lecturaActual().mediaReal }}</dd>
         </div>
         <div class="instrumento__celda">
-          <dt class="instrumento__dt">DESVIACIÓN (S)</dt>
+          <dt class="instrumento__dt">Desviación (s)</dt>
           <dd
             class="instrumento__dd numero-tabular"
             [class.instrumento__dd--ok]="lecturaActual().enTolerancia"

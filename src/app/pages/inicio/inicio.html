@@ -1,52 +1,45 @@
-<section class="pagina" aria-labelledby="titulo-inicio">
-  <header class="pagina__cabecera">
-    <p class="pagina__etiqueta">{{ cabecera.etiquetaTecnica }}</p>
-    <h1 id="titulo-inicio" class="pagina__titulo">
-      {{ cabecera.titulo }}
-      <span class="inicio__cita titulo-cursiva"
-        >— El tiempo exacto, con la elegancia de antes.</span
-      >
-    </h1>
-    <p class="pagina__descripcion numero-tabular">{{ cabecera.subtitulo }}</p>
+<section class="pagina inicio" aria-labelledby="titulo-inicio">
+  <header class="inicio__hero">
+    <h1 id="titulo-inicio" class="inicio__titulo tipo-display">{{ cabecera.titulo }}</h1>
+    <p class="inicio__entradilla numero-tabular">{{ cabecera.subtitulo }}</p>
+    <div class="inicio__acciones">
+      <a class="boton boton--primario" routerLink="/inscripcion">Inscribir equipo</a>
+      <a class="boton boton--terciario" routerLink="/itinerario">Ver itinerario</a>
+    </div>
   </header>
 
-  <div class="pagina__grid">
-    <section class="inicio__principal marco-sobrio" aria-label="Banner principal del evento">
-      <div class="inicio__cabecera-bloque">
-        <span class="placa-semantica placa-semantica--verde">PRECISIÓN ±0,1 S · 1925–1975</span>
-        <span class="etiqueta-ed1">PARQUE CERRADO DE MONTAÑA</span>
-      </div>
+  <section class="inicio__principal" aria-label="Banner principal del evento">
+    <figure class="inicio__banner">
+      <img
+        class="inicio__banner-imagen"
+        [src]="banner.src"
+        [alt]="banner.alt"
+        width="1024"
+        height="576"
+      />
+      <figcaption class="inicio__banner-pie">{{ banner.pie }}</figcaption>
+    </figure>
+  </section>
 
-      <figure class="inicio__banner">
-        <img
-          class="inicio__banner-imagen"
-          [src]="banner.src"
-          [alt]="banner.alt"
-          width="1024"
-          height="576"
-        />
-        <figcaption class="inicio__banner-pie numero-tabular">{{ banner.pie }}</figcaption>
-      </figure>
-    </section>
-
-    <aside class="inicio__lateral" aria-label="Secciones de la prueba">
+  <nav class="inicio__lateral" aria-label="Secciones de la prueba">
+    <ul class="inicio__accesos">
       @for (destino of accesosRapidos(); track destino.id) {
-        <article class="marco-sobrio inicio__modulo">
-          <p class="etiqueta-ed1 numero-tabular">SECCIÓN 0{{ destino.id }}</p>
-          <h2 class="inicio__modulo-titulo titulo-cursiva">{{ destino.etiqueta }}</h2>
-          <p class="inicio__modulo-texto">{{ destino.descripcion }}</p>
-          <a class="boton boton--terciario" [routerLink]="destino.ruta">Acceder</a>
-        </article>
+        <li class="inicio__acceso">
+          <a class="inicio__acceso-enlace" [routerLink]="destino.ruta">
+            <span class="inicio__acceso-titulo tipo-titulo">{{ destino.etiqueta }}</span>
+            <span class="inicio__acceso-texto">{{ destino.descripcion }}</span>
+          </a>
+        </li>
       }
-    </aside>
-  </div>
+    </ul>
+  </nav>
 
   <section class="inicio__destacados" aria-labelledby="titulo-destacados">
     <div class="inicio__seccion-cabecera">
-      <div>
-        <p class="etiqueta-ed1">PARQUE CERRADO · SELECCIÓN OFICIAL</p>
-        <h2 id="titulo-destacados" class="inicio__seccion-titulo">Vehículos Destacados</h2>
-      </div>
+      <h2 id="titulo-destacados" class="inicio__seccion-titulo tipo-titulo">
+        En el parque cerrado
+      </h2>
+      <a class="boton boton--terciario" routerLink="/catalogo">Ver todos los vehículos</a>
     </div>
 
     @if (vehiculosDestacados().length === 0) {
@@ -58,36 +51,30 @@
     } @else {
       <div class="pagina__grid">
         @for (vehiculo of vehiculosDestacados(); track vehiculo.id) {
-          <article class="marco-sobrio inicio__vehiculo">
-            <img
-              class="inicio__vehiculo-imagen"
-              [src]="vehiculo.imagen"
-              [alt]="vehiculo.imagenAlt"
-              width="640"
-              height="360"
-            />
-            <div class="inicio__vehiculo-meta">
-              <span
-                class="dorsal-circular"
-                [class.dorsal-circular--burdeos]="vehiculo.tono === 'burdeos'"
-                [attr.aria-label]="'Dorsal ' + vehiculo.dorsal"
-              >
-                {{ vehiculo.dorsal }}
-              </span>
-              <span
-                class="placa-semantica"
-                [class.placa-semantica--verde]="vehiculo.tono === 'verde'"
-                [class.placa-semantica--burdeos]="vehiculo.tono === 'burdeos'"
-              >
-                {{ vehiculo.categoria }}
-              </span>
-            </div>
-            <p class="etiqueta-ed1 numero-tabular">HOMOLOGACIÓN · {{ vehiculo.anio }}</p>
-            <h3 class="inicio__modulo-titulo titulo-cursiva">{{ vehiculo.modelo }}</h3>
-            <p class="inicio__modulo-texto">{{ vehiculo.resumen }}</p>
-            <a class="boton boton--primario" [routerLink]="['/catalogo', vehiculo.id]">
-              Ver Ficha Dorsal {{ vehiculo.dorsal }}
+          <article class="inicio__vehiculo">
+            <a class="inicio__vehiculo-enlace" [routerLink]="['/catalogo', vehiculo.id]">
+              <div class="inicio__vehiculo-foto">
+                <img
+                  class="inicio__vehiculo-imagen"
+                  [src]="vehiculo.imagen"
+                  [alt]="vehiculo.imagenAlt"
+                  width="640"
+                  height="360"
+                />
+                <span
+                  class="dorsal-circular inicio__dorsal"
+                  [class.dorsal-circular--burdeos]="vehiculo.tono === 'burdeos'"
+                  [attr.aria-label]="'Dorsal ' + vehiculo.dorsal"
+                >
+                  {{ vehiculo.dorsal }}
+                </span>
+              </div>
+              <h3 class="inicio__vehiculo-modelo tipo-titulo">{{ vehiculo.modelo }}</h3>
             </a>
+            <p class="inicio__vehiculo-datos etiqueta-ed1 numero-tabular">
+              {{ vehiculo.anio }}, {{ vehiculo.potencia }}
+            </p>
+            <p class="inicio__vehiculo-resumen">{{ vehiculo.resumen }}</p>
           </article>
         }
       </div>
@@ -95,14 +82,7 @@
   </section>
 
   <section class="inicio__encuentro" aria-labelledby="titulo-encuentro">
-    <div class="inicio__seccion-cabecera">
-      <div>
-        <p class="etiqueta-ed1">LOCALIZACIÓN Y PUNTO DE ENCUENTRO</p>
-        <h2 id="titulo-encuentro" class="inicio__seccion-titulo">
-          Parque Cerrado de Salida · San Lorenzo
-        </h2>
-      </div>
-    </div>
+    <h2 id="titulo-encuentro" class="inicio__seccion-titulo tipo-titulo">Punto de encuentro</h2>
 
     <article class="marco-sobrio inicio__encuentro-caja">
       <div class="inicio__mapa-marco">
@@ -117,19 +97,19 @@
 
       <dl class="inicio__encuentro-datos">
         <div class="inicio__encuentro-fila">
-          <dt class="etiqueta-ed1">EMPLAZAMIENTO</dt>
+          <dt class="etiqueta-ed1">Lugar</dt>
           <dd class="inicio__encuentro-valor">{{ puntoEncuentro.recinto }}</dd>
         </div>
         <div class="inicio__encuentro-fila">
-          <dt class="etiqueta-ed1">LOCALIDAD</dt>
+          <dt class="etiqueta-ed1">Localidad</dt>
           <dd class="inicio__encuentro-valor">{{ puntoEncuentro.localidad }}</dd>
         </div>
         <div class="inicio__encuentro-fila">
-          <dt class="etiqueta-ed1">COORDENADAS</dt>
+          <dt class="etiqueta-ed1">Coordenadas</dt>
           <dd class="inicio__encuentro-valor numero-tabular">{{ puntoEncuentro.coordenadas }}</dd>
         </div>
         <div class="inicio__encuentro-fila">
-          <dt class="etiqueta-ed1">HORARIO OFICIAL</dt>
+          <dt class="etiqueta-ed1">Horario</dt>
           <dd class="inicio__encuentro-valor numero-tabular">{{ puntoEncuentro.horarioParque }}</dd>
         </div>
       </dl>

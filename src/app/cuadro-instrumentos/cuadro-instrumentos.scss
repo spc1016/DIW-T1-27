@@ -43,12 +43,9 @@
 }
 
 .instrumento__marca {
+  @include tipo-etiqueta;
   margin-top: $space-sm;
-  font-family: $font-label;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: $tipo-12;
   color: $color-tinta;
 }
 
@@ -56,7 +53,7 @@
   position: absolute;
   top: 6px;
   font-family: $font-label;
-  font-size: 11px;
+  font-size: $tipo-12;
   font-weight: 600;
   color: $color-verde-carreras;
 }
@@ -83,20 +80,20 @@
 }
 
 .instrumento__lectura-dial {
-  font-family: $font-display;
+  @include tipo-display;
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.1;
   color: $color-tinta;
 }
 
 .instrumento__tripmaster {
+  @include superficie($color-tinta, $color-marfil, $marfil-suave, $color-marfil, $color-marfil);
   display: flex;
   flex-direction: column;
   gap: $space-md;
   padding: $space-lg;
-  border-radius: $radius-control;
-  background-color: $color-tinta;
-  color: $color-marfil;
+  border-radius: $radius-placa;
 }
 
 .instrumento__trip-cabecera {
@@ -106,24 +103,16 @@
   align-items: center;
   gap: $space-sm;
   padding-bottom: $space-sm;
-  border-bottom: 1px solid rgba(238, 232, 220, 0.18);
+  border-bottom: 1px solid $filete-marfil;
 }
 
 .instrumento__trip-titulo {
-  font-family: $font-label;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: $color-cuero-conac;
+  @include tipo-etiqueta;
+  color: $marfil-suave;
 }
 
 .instrumento__estado {
-  font-family: $font-label;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  @include tipo-etiqueta;
 
   &--ok {
     color: $color-tolerancia-ok;
@@ -148,20 +137,15 @@
 }
 
 .instrumento__dt {
-  font-family: $font-label;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: $color-marfil;
-  opacity: 0.78;
+  @include tipo-etiqueta;
+  color: $marfil-suave;
 }
 
 .instrumento__dd {
+  @include tipo-display;
   margin: 0;
-  font-family: $font-label;
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.05;
   color: $color-marfil;
 

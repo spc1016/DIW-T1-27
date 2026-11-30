@@ -3,13 +3,13 @@
 // =============================================================================
 
 // 1. Paleta Cromática Única (5 colores: Laca, Piel y Metal)
-$color-verde-carreras: #1f3b2d; // 26% Primario
-$color-cuero-conac: #a36a3a; // 6% Acento (eyebrows, foco, costuras)
-$color-burdeos: #6b1f2a; // 4% Acento (penalizaciones, alertas, directo)
-$color-marfil: #eee8dc; // 52% Neutro claro (fondo página y esferas)
-$color-tinta: #141816; // 12% Neutro oscuro (tipografía, tripmaster, pie)
+$color-verde-carreras: #1f3b2d; // 45% Fondo general, cabecera y portada
+$color-marfil: #eee8dc; // 30% Hojas de lectura (formularios, fichas, tablas) y texto sobre verde
+$color-tinta: #141816; // 15% Texto sobre hoja, instrumentos, tarjetas de tramo y pie
+$color-cuero-conac: #a36a3a; // 6% Foco sobre marfil, fila líder y bisel del logotipo
+$color-burdeos: #6b1f2a; // 4% Directo, alertas, penalizaciones y 404
 
-// 2. Acabado Cromado Metálico (5 paradas — solo filetes 2–3px, biseles y botones secundarios)
+// 2. Acabado Cromado Metálico (5 paradas — solo filetes 2–3px, biseles, botones secundarios y franja superior de tramos)
 $gradiente-cromo: linear-gradient(
   180deg,
   #f4f4f2 0%,
@@ -28,10 +28,25 @@ $color-tinte-verde: rgba(31, 59, 45, 0.14);
 $color-tinte-cuero: rgba(163, 106, 58, 0.14);
 $color-tinte-burdeos: rgba(107, 31, 42, 0.14);
 
-// 4. Familias Tipográficas
-$font-display: 'Bodoni Moda', Georgia, serif;
-$font-body: 'Barlow', 'Segoe UI', Roboto, sans-serif;
-$font-label: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+$marfil-suave: rgba(238, 232, 220, 0.76);
+$filete-marfil: rgba(238, 232, 220, 0.22);
+$tinta-suave: rgba(20, 24, 22, 0.68);
+
+// 4. Familias Tipográficas (Archivo variable en 3 anchuras)
+$font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+$font-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+$font-label: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+
+// Escala tipográfica
+$tipo-12: 0.75rem;
+$tipo-14: 0.875rem;
+$tipo-16: 1rem;
+$tipo-18: 1.125rem;
+$tipo-21: 1.3125rem;
+$tipo-24: 1.5rem;
+$tipo-36: 2.25rem;
+$tipo-48: 3rem;
+$tipo-72: 4.5rem;
 
 // 5. Retícula y Ritmo Espacial
 $space-xs: 4px;
@@ -61,4 +76,43 @@ $radius-circular: 50%;
 
 $ease-aguja: cubic-bezier(0.4, 2.2, 0.6, 1);
 $ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
-$focus-ring: 2px solid $color-cuero-conac;
+$focus-ring: 2px solid var(--sup-foco, #{$color-marfil});
+
+// 8. Mixins Tipográficos y de Superficie
+@mixin tipo-display {
+  font-family: $font-display;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+@mixin tipo-titulo {
+  font-family: $font-display;
+  font-stretch: 112%;
+  font-variation-settings: 'wdth' 112;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+@mixin tipo-etiqueta {
+  font-family: $font-label;
+  font-stretch: 75%;
+  font-variation-settings: 'wdth' 75;
+  font-size: $tipo-14;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+@mixin superficie($fondo, $texto, $suave, $acento, $foco) {
+  background-color: $fondo;
+  color: $texto;
+  --sup-fondo: #{$fondo};
+  --sup-texto: #{$texto};
+  --sup-suave: #{$suave};
+  --sup-acento: #{$acento};
+  --sup-foco: #{$foco};
+}

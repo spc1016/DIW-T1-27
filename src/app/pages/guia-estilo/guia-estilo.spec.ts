@@ -47,6 +47,6 @@ describe('GuiaEstilo', () => {
     btnFuera?.click();
     fixture.detectChanges();
 
-    expect(el.textContent).toContain('FUERA DE TOLERANCIA');
+    expect(el.textContent).toContain('Fuera de tolerancia');
   });
 });

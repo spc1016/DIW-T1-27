@@ -1,6 +1,5 @@
 <section class="pagina" aria-labelledby="titulo-inscripcion">
   <header class="pagina__cabecera">
-    <p class="pagina__etiqueta">{{ cabecera.etiquetaTecnica }}</p>
     <h1 id="titulo-inscripcion" class="pagina__titulo">{{ cabecera.titulo }}</h1>
     <p class="pagina__descripcion">{{ cabecera.subtitulo }}</p>
   </header>
@@ -10,33 +9,33 @@
       @if (resguardo(); as r) {
         <div class="inscripcion__resguardo" aria-live="polite">
           <div class="inscripcion__cabecera">
-            <span class="etiqueta-ed1">RESGUARDO ADMINISTRATIVO</span>
+            <span class="etiqueta-ed1">Resguardo</span>
             <div class="inscripcion__placas">
               <span class="placa-semantica placa-semantica--verde numero-tabular">
                 {{ r.referencia }}
               </span>
               @if (r.guardadoLocal && r.actualizado) {
                 <span class="placa-semantica placa-semantica--cuero">
-                  REGISTRO LOCAL ACTUALIZADO
+                  Registro local actualizado
                 </span>
               } @else if (r.guardadoLocal) {
-                <span class="placa-semantica placa-semantica--verde"> GUARDADO EN NAVEGADOR </span>
+                <span class="placa-semantica placa-semantica--verde">
+                  Guardado en el navegador
+                </span>
               } @else {
-                <span class="placa-semantica placa-semantica--burdeos"> SOLO EN SESIÓN </span>
+                <span class="placa-semantica placa-semantica--burdeos"> Solo en esta sesión </span>
               }
             </div>
           </div>
 
           @if (errorAlmacenamiento(); as err) {
             <div class="panel-directo inscripcion__aviso-error" role="alert">
-              <p class="etiqueta-ed1">AVISO DE ALMACENAMIENTO LOCAL</p>
+              <p class="etiqueta-ed1">Aviso de almacenamiento local</p>
               <p class="inscripcion__texto">{{ err }}</p>
             </div>
           }
 
-          <h2 class="inscripcion__titulo titulo-cursiva">
-            Solicitud registrada en control administrativo
-          </h2>
+          <h2 class="inscripcion__titulo">Solicitud registrada en control administrativo</h2>
           <p class="inscripcion__texto">
             @if (r.guardadoLocal && r.actualizado) {
               Los datos de su vehículo han sido actualizados en el almacenamiento local del
@@ -52,28 +51,28 @@
 
           <dl class="inscripcion__datos numero-tabular">
             <div class="inscripcion__dato-fila">
-              <span>DORSAL ASIGNADO</span>
-              <strong>{{ r.dorsal }}</strong>
+              <dt class="inscripcion__dato-etiqueta">Dorsal asignado</dt>
+              <dd class="inscripcion__dato-valor">{{ r.dorsal }}</dd>
             </div>
             <div class="inscripcion__dato-fila">
-              <span>PILOTO / COPILOTO</span>
-              <strong>{{ r.piloto }} / {{ r.copiloto }}</strong>
+              <dt class="inscripcion__dato-etiqueta">Piloto y copiloto</dt>
+              <dd class="inscripcion__dato-valor">{{ r.piloto }} / {{ r.copiloto }}</dd>
             </div>
             <div class="inscripcion__dato-fila">
-              <span>CONTACTO</span>
-              <strong>{{ r.email }} · {{ r.telefono }}</strong>
+              <dt class="inscripcion__dato-etiqueta">Contacto</dt>
+              <dd class="inscripcion__dato-valor">{{ r.email }} · {{ r.telefono }}</dd>
             </div>
             <div class="inscripcion__dato-fila">
-              <span>VEHÍCULO Y AÑO</span>
-              <strong>{{ r.modelo }} · {{ r.anio }}</strong>
+              <dt class="inscripcion__dato-etiqueta">Vehículo y año</dt>
+              <dd class="inscripcion__dato-valor">{{ r.modelo }} · {{ r.anio }}</dd>
             </div>
             <div class="inscripcion__dato-fila">
-              <span>CATEGORÍA Y POTENCIA</span>
-              <strong>{{ r.categoria }} · {{ r.potencia }}</strong>
+              <dt class="inscripcion__dato-etiqueta">Categoría y potencia</dt>
+              <dd class="inscripcion__dato-valor">{{ r.categoria }} · {{ r.potencia }}</dd>
             </div>
             <div class="inscripcion__dato-fila">
-              <span>PASAPORTE FIVA</span>
-              <strong>{{ r.pasaporteFiva }}</strong>
+              <dt class="inscripcion__dato-etiqueta">Pasaporte FIVA</dt>
+              <dd class="inscripcion__dato-valor">{{ r.pasaporteFiva }}</dd>
             </div>
           </dl>
 
@@ -83,21 +82,21 @@
             </button>
             @if (r.vehiculoId !== null) {
               <a class="boton boton--primario" [routerLink]="['/catalogo', r.vehiculoId]">
-                Ver Ficha en Catálogo
+                Ver ficha en el catálogo
               </a>
             }
-            <a class="boton boton--terciario" routerLink="/catalogo">Consultar Parque Cerrado</a>
+            <a class="boton boton--terciario" routerLink="/catalogo">Ver parque cerrado</a>
           </div>
         </div>
       } @else {
         <div class="inscripcion__cabecera">
-          <span class="etiqueta-ed1">HOJA DE INSCRIPCIÓN · CARNET DE RUTA</span>
-          <span class="placa-semantica placa-semantica--cuero">VALIDACIÓN ACTIVA</span>
+          <h2 class="inscripcion__titulo">Hoja de inscripción</h2>
+          <span class="placa-semantica placa-semantica--cuero">Validación activa</span>
         </div>
 
         @if (errorAlmacenamiento(); as err) {
           <div class="panel-directo inscripcion__aviso-error" role="alert">
-            <p class="etiqueta-ed1">AVISO DE ALMACENAMIENTO LOCAL</p>
+            <p class="etiqueta-ed1">Aviso de almacenamiento local</p>
             <p class="inscripcion__texto">{{ err }}</p>
           </div>
         }
@@ -105,7 +104,7 @@
         <form [formGroup]="formulario" (ngSubmit)="enviarInscripcion()" novalidate>
           <div class="inscripcion__campos">
             <div class="campo-carnet">
-              <label class="campo-carnet__etiqueta" for="inscripcion-piloto">PILOTO TITULAR</label>
+              <label class="campo-carnet__etiqueta" for="inscripcion-piloto">Piloto titular</label>
               <input
                 id="inscripcion-piloto"
                 class="campo-carnet__entrada"
@@ -124,7 +123,7 @@
             </div>
 
             <div class="campo-carnet">
-              <label class="campo-carnet__etiqueta" for="inscripcion-copiloto">COPILOTO</label>
+              <label class="campo-carnet__etiqueta" for="inscripcion-copiloto">Copiloto</label>
               <input
                 id="inscripcion-copiloto"
                 class="campo-carnet__entrada"
@@ -144,7 +143,7 @@
 
             <div class="campo-carnet">
               <label class="campo-carnet__etiqueta" for="inscripcion-email">
-                CORREO ELECTRÓNICO
+                Correo electrónico
               </label>
               <input
                 id="inscripcion-email"
@@ -165,7 +164,7 @@
 
             <div class="campo-carnet">
               <label class="campo-carnet__etiqueta" for="inscripcion-telefono">
-                TELÉFONO DE CONTACTO
+                Teléfono de contacto
               </label>
               <input
                 id="inscripcion-telefono"
@@ -186,7 +185,7 @@
 
             <div class="campo-carnet">
               <label class="campo-carnet__etiqueta" for="inscripcion-modelo">
-                MARCA Y MODELO DEL VEHÍCULO
+                Marca y modelo del vehículo
               </label>
               <input
                 id="inscripcion-modelo"
@@ -207,7 +206,7 @@
 
             <div class="campo-carnet">
               <label class="campo-carnet__etiqueta" for="inscripcion-anio">
-                AÑO DE FABRICACIÓN (1925–1975)
+                Año de fabricación (1925–1975)
               </label>
               <input
                 id="inscripcion-anio"
@@ -227,7 +226,7 @@
             </div>
 
             <div class="campo-carnet">
-              <label class="campo-carnet__etiqueta" for="inscripcion-categoria">CATEGORÍA</label>
+              <label class="campo-carnet__etiqueta" for="inscripcion-categoria">Categoría</label>
               <select
                 id="inscripcion-categoria"
                 class="campo-carnet__entrada"
@@ -249,7 +248,7 @@
             </div>
 
             <div class="campo-carnet">
-              <label class="campo-carnet__etiqueta" for="inscripcion-potencia">POTENCIA</label>
+              <label class="campo-carnet__etiqueta" for="inscripcion-potencia">Potencia</label>
               <input
                 id="inscripcion-potencia"
                 class="campo-carnet__entrada numero-tabular"
@@ -269,7 +268,7 @@
 
             <div class="campo-carnet inscripcion__campo-completo">
               <label class="campo-carnet__etiqueta" for="inscripcion-fiva">
-                PASAPORTE FIVA / MATRÍCULA HISTÓRICA
+                Pasaporte FIVA o matrícula histórica
               </label>
               <input
                 id="inscripcion-fiva"
@@ -313,30 +312,29 @@
           <hr class="filete-cromo" aria-hidden="true" />
 
           <div class="pagina__acciones">
-            <button type="submit" class="boton boton--primario">Enviar Inscripción</button>
-            <a class="boton boton--terciario" routerLink="/inicio">Regresar a Portada</a>
+            <button type="submit" class="boton boton--primario">Enviar inscripción</button>
+            <a class="boton boton--terciario" routerLink="/inicio">Volver a la portada</a>
           </div>
         </form>
       }
     </article>
 
-    <aside class="marco-sobrio inscripcion__normas" aria-label="Requisitos de verificación">
-      <p class="etiqueta-ed1">REGLAMENTO DE ADMISIÓN</p>
-      <h2 class="inscripcion__titulo titulo-cursiva">Condiciones Generales</h2>
+    <aside class="inscripcion__normas" aria-label="Requisitos de verificación">
+      <h2 class="inscripcion__titulo">Condiciones generales</h2>
       <p class="inscripcion__texto">
         Se admiten vehículos históricos fabricados entre 1925 y 1975 equipados con cronometraje
         admitido por la organización.
       </p>
-      <div class="inscripcion__datos numero-tabular">
+      <dl class="inscripcion__datos inscripcion__datos--verde numero-tabular">
         <div class="inscripcion__dato-fila">
-          <span>PRECISIÓN EXIGIDA</span>
-          <strong>±0,1 s</strong>
+          <dt class="inscripcion__dato-etiqueta">Precisión exigida</dt>
+          <dd class="inscripcion__dato-valor">±0,1 s</dd>
         </div>
         <div class="inscripcion__dato-fila">
-          <span>CUPOS DE PARQUE</span>
-          <strong>50 DORSALES</strong>
+          <dt class="inscripcion__dato-etiqueta">Plazas en el parque</dt>
+          <dd class="inscripcion__dato-valor">50 dorsales</dd>
         </div>
-      </div>
+      </dl>
     </aside>
 
     @if (vehiculosGuardados().length > 0) {
@@ -346,12 +344,9 @@
         aria-live="polite"
       >
         <div class="inscripcion__cabecera">
-          <div>
-            <p class="etiqueta-ed1">PARQUE LOCAL · ALMACENAMIENTO DEL NAVEGADOR</p>
-            <h2 class="inscripcion__titulo titulo-cursiva numero-tabular">
-              Vehículos guardados en este navegador ({{ vehiculosGuardados().length }})
-            </h2>
-          </div>
+          <h2 class="inscripcion__titulo numero-tabular">
+            Vehículos guardados en este navegador ({{ vehiculosGuardados().length }})
+          </h2>
 
           <button type="button" class="boton boton--alerta" (click)="limpiarVehiculosLocales()">
             Vaciar registros locales
@@ -372,13 +367,13 @@
 
                 <div class="inscripcion__guardado-meta">
                   <p class="etiqueta-ed1 numero-tabular">
-                    {{ coche.referencia }} · {{ coche.categoria }}
+                    {{ coche.referencia }}, {{ coche.categoria }}
                   </p>
-                  <h3 class="inscripcion__guardado-modelo titulo-cursiva">
+                  <h3 class="inscripcion__guardado-modelo">
                     {{ coche.modelo }} ({{ coche.anio }})
                   </h3>
                   <p class="inscripcion__guardado-detalle numero-tabular">
-                    {{ coche.piloto }} / {{ coche.copiloto }} · {{ coche.potencia }} ·
+                    {{ coche.piloto }} / {{ coche.copiloto }}, {{ coche.potencia }},
                     {{ coche.pasaporteFiva }}
                   </p>
                 </div>
@@ -386,7 +381,7 @@
 
               <div class="inscripcion__guardado-acciones">
                 <a class="boton boton--primario" [routerLink]="['/catalogo', coche.id]">
-                  Ver Ficha
+                  Ver ficha
                 </a>
                 <button
                   type="button"

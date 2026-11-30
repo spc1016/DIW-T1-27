@@ -58,40 +58,61 @@
   }
 }
 
+.catalogo__superior {
+  display: flex;
+  flex-direction: column;
+}
+
+.catalogo__foto {
+  position: relative;
+  margin: (-$space-lg) (-$space-lg) 0;
+
+  @media (min-width: $bp-tablet) {
+    margin: (-$space-xl) (-$space-xl) 0;
+  }
+}
+
 .catalogo__imagen {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border: 1px solid $color-filete-tinta;
-  border-radius: $radius-control;
+  border-radius: $radius-placa $radius-placa 0 0;
 }
 
-.catalogo__cabecera-ficha {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: $space-sm;
+.catalogo__dorsal {
+  position: absolute;
+  left: $space-md;
+  bottom: -36px;
+
+  @media (min-width: $bp-tablet) {
+    left: $space-lg;
+  }
 }
 
 .catalogo__cuerpo {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: $space-xs;
+  margin-top: $space-2xl;
 }
 
 .catalogo__modelo {
+  @include tipo-titulo;
   margin: 0;
-  font-size: 24px;
-  line-height: 1.15;
-  color: $color-tinta;
+  font-size: $tipo-24;
+  color: inherit;
 }
 
 .catalogo__resumen {
   margin: 0;
-  font-size: 16px;
+  font-size: $tipo-16;
   line-height: 1.5;
-  color: $color-tinta;
-  opacity: 0.86;
+  color: var(--sup-suave, #{$tinta-suave});
+}
+
+.catalogo__etiqueta-cat {
+  margin-top: $space-xs;
 }
 
 .catalogo__acciones {

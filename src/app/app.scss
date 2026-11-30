@@ -12,26 +12,16 @@
   top: $space-sm;
   z-index: 100;
   padding: $space-sm $space-md;
-  background-color: $color-cuero-conac;
-  color: $color-marfil;
+  background-color: $color-marfil;
+  color: $color-tinta;
   border-radius: $radius-placa;
+  font-size: $tipo-14;
+  font-weight: 600;
+  text-decoration: none;
 
   &:focus {
     left: $space-md;
   }
-}
-
-.cabecera__salto,
-.cabecera__boton-menu,
-.cabecera__enlace,
-.pie__enlace,
-.pie__texto {
-  font-family: $font-label;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  text-decoration: none;
 }
 
 .cabecera {
@@ -94,22 +84,18 @@
 .cabecera__identidad {
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
 
 .cabecera__titulo {
-  font-family: $font-display;
+  @include tipo-display;
   font-size: 20px;
-  font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.05;
 }
 
 .cabecera__subtitulo {
-  font-family: $font-label;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: $color-tolerancia-ok;
+  @include tipo-etiqueta;
+  color: $marfil-suave;
 }
 
 .cabecera__boton-menu {
@@ -124,6 +110,9 @@
   border-radius: $radius-placa;
   background: $gradiente-cromo;
   color: $color-tinta;
+  font-family: $font-body;
+  font-size: $tipo-14;
+  font-weight: 600;
   cursor: pointer;
 
   @media (min-width: $bp-tablet) {
@@ -172,8 +161,11 @@
   align-items: center;
   min-height: 48px;
   padding: $space-xs $space-md;
-  border-bottom: 2px solid transparent;
+  border-bottom: 3px solid transparent;
   color: $color-marfil;
+  font-size: $tipo-16;
+  font-weight: 500;
+  text-decoration: none;
   transition: border-color 140ms $ease-suave;
 
   @media (min-width: $bp-tablet) {
@@ -182,11 +174,12 @@
   }
 
   &:hover {
-    border-bottom-color: $color-marfil;
+    border-bottom-color: $filete-marfil;
   }
 
   &.activo {
-    border-bottom-color: $color-cuero-conac;
+    border-bottom-color: $color-marfil;
+    font-weight: 700;
     color: $color-marfil;
   }
 }
@@ -196,8 +189,7 @@
 }
 
 .pie {
-  background-color: $color-tinta;
-  color: $color-marfil;
+  @include superficie($color-tinta, $color-marfil, $marfil-suave, $color-marfil, $color-marfil);
 }
 
 .pie__contenedor {
@@ -214,8 +206,8 @@
 
 .pie__texto {
   margin: 0;
-  color: $color-marfil;
-  opacity: 0.88;
+  font-size: $tipo-14;
+  color: $marfil-suave;
 }
 
 .pie__lista {
@@ -228,12 +220,16 @@
   align-items: center;
   min-height: 48px;
   color: $color-marfil;
+  font-size: $tipo-14;
+  font-weight: 500;
+  text-decoration: none;
 
   @media (min-width: $bp-tablet) {
     min-height: auto;
   }
 
   &:hover {
-    color: $color-cuero-conac;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }

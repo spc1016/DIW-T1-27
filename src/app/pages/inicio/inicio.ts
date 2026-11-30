@@ -25,13 +25,14 @@ export class Inicio {
   protected readonly cabecera: PageShellMeta = {
     etiquetaTecnica: 'PORTADA OFICIAL · REGULARIDAD CLÁSICA ED. I',
     titulo: 'I Rally & Concentración Histórica Classic Motor',
-    subtitulo: 'Salida del tramo 3 a las 09:40. Media impuesta: 42 km/h. Buena ruta.',
+    subtitulo:
+      'Regularidad para automóviles de 1925 a 1975 por los puertos de la Sierra de Guadarrama: 55,40 km cronometrados a la décima, con salida en la Lonja del Monasterio de San Lorenzo de El Escorial.',
   };
 
   protected readonly banner = {
     src: '/img/banner-rally.jpg',
     alt: 'Seis automóviles clásicos participantes en el I Rally Classic Motor estacionados en un puerto de montaña al atardecer: Alpine A110 dorsal 53, Jaguar E-Type dorsal 31, MG TC Midget dorsal 08, Alfa Romeo Giulia Sprint GTA dorsal 42, Lancia Fulvia Coupé dorsal 27 y Porsche 911 Carrera RS dorsal 14.',
-    pie: 'Parque cerrado de montaña · Dorsales históricos 1925–1975 · 55,40 km cronometrados',
+    pie: 'Seis de los dorsales admitidos, en el parque cerrado de montaña.',
   };
 
   protected readonly accesosRapidos = computed(() =>
@@ -43,10 +44,10 @@ export class Inicio {
   );
 
   protected readonly puntoEncuentro: PuntoEncuentro = {
-    recinto: 'Lonja del Monasterio · Parque Cerrado de Salida',
+    recinto: 'Lonja del Monasterio, parque cerrado de salida',
     localidad: 'San Lorenzo de El Escorial, Madrid',
     coordenadas: '40° 35\' 20" N · 4° 08\' 52" O',
-    horarioParque: '08:00 Apertura de parque cerrado · 09:00 Salida dorsal 1',
+    horarioParque: '08:00 apertura del parque cerrado. 09:00 salida del primer dorsal.',
     mapaSrc: '/img/mapa-encuentro.svg',
     mapaAlt:
       'Mapa esquemático del punto de encuentro en San Lorenzo de El Escorial con acceso por la M-505, zona de parque cerrado y salida hacia TC-01 Puerto de la Cruz Verde.',

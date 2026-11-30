@@ -12,12 +12,19 @@ html {
 }
 
 body {
+  @include superficie(
+    $color-verde-carreras,
+    $color-marfil,
+    $marfil-suave,
+    $color-marfil,
+    $color-marfil
+  );
   margin: 0;
   min-height: 100dvh;
-  background-color: $color-marfil;
-  color: $color-tinta;
   font-family: $font-body;
-  font-size: 16px;
+  font-stretch: 100%;
+  font-variation-settings: 'wdth' 100;
+  font-size: $tipo-16;
   font-weight: 400;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -43,19 +50,24 @@ img {
 }
 
 .etiqueta-ed1 {
+  @include tipo-etiqueta;
   margin: 0;
-  font-family: $font-label;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: $color-cuero-conac;
+  color: var(--sup-suave, #{$marfil-suave});
+}
+
+.tipo-display {
+  @include tipo-display;
+}
+
+.tipo-titulo {
+  @include tipo-titulo;
 }
 
 .titulo-cursiva {
   font-family: $font-display;
   font-style: italic;
+  font-stretch: 100%;
+  font-variation-settings: 'wdth' 100;
   font-weight: 500;
 }
 
@@ -102,40 +114,32 @@ img {
 }
 
 .pagina__cabecera {
-  margin-bottom: $space-lg;
-  padding-bottom: $space-md;
-  border-bottom: 1px solid $color-filete-tinta;
+  margin-bottom: $space-xl;
+  padding-block: $space-xl;
+
+  @media (min-width: $bp-desktop) {
+    padding-block: $space-2xl $space-xl;
+  }
 }
 
 .pagina__etiqueta {
-  margin: 0 0 $space-xs;
-  font-family: $font-label;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: $color-cuero-conac;
+  display: none;
 }
 
 .pagina__titulo {
-  margin: 0 0 $space-sm;
-  font-family: $font-display;
-  font-size: 32px;
-  font-weight: 500;
-  line-height: 1.1;
-  color: $color-tinta;
-
-  @media (min-width: $bp-tablet) {
-    font-size: 46px;
-  }
+  @include tipo-display;
+  margin: 0 0 $space-md;
+  font-size: clamp(2rem, 0.9rem + 4.6vw, 4.5rem);
+  max-width: 20ch;
+  color: inherit;
 }
 
 .pagina__descripcion {
   margin: 0;
-  max-width: 66ch;
-  font-size: 16px;
+  max-width: 60ch;
+  font-size: $tipo-18;
   line-height: 1.55;
-  color: $color-tinta;
+  color: var(--sup-suave, #{$marfil-suave});
 }
 
 .pagina__grid {
@@ -162,22 +166,43 @@ img {
 }
 
 // =============================================================================
-// Biblioteca de Componentes Ed. I
+// Superficies y Biblioteca de Componentes Ed. I
 // =============================================================================
 
 .marco-sobrio {
+  @include superficie(
+    $color-marfil,
+    $color-tinta,
+    $tinta-suave,
+    $color-verde-carreras,
+    $color-cuero-conac
+  );
   padding: $space-lg;
-  background-color: $color-marfil;
-  border: 1px solid $color-filete-tinta;
-  border-radius: $radius-control;
+  border-radius: $radius-placa;
+
+  @media (min-width: $bp-tablet) {
+    padding: $space-xl;
+  }
 }
 
 .panel-directo {
+  @include superficie($color-burdeos, $color-marfil, $marfil-suave, $color-marfil, $color-marfil);
   padding: $space-lg;
-  background-color: $color-burdeos;
-  color: $color-marfil;
-  border: 1px solid $color-burdeos;
-  border-radius: $radius-control;
+  border-radius: $radius-placa;
+
+  @media (min-width: $bp-tablet) {
+    padding: $space-xl;
+  }
+}
+
+.superficie-tinta {
+  @include superficie($color-tinta, $color-marfil, $marfil-suave, $color-marfil, $color-marfil);
+  padding: $space-lg;
+  border-radius: $radius-placa;
+
+  @media (min-width: $bp-tablet) {
+    padding: $space-xl;
+  }
 }
 
 .boton {
@@ -186,15 +211,17 @@ img {
   justify-content: center;
   gap: $space-sm;
   min-height: 48px;
-  padding: 13px 22px;
+  padding: 12px 20px;
   border-radius: $radius-placa;
-  border: 1px solid transparent;
+  border: 2px solid transparent;
   font-family: $font-label;
-  font-size: 13px;
+  font-stretch: 100%;
+  font-variation-settings: 'wdth' 100;
+  font-size: $tipo-16;
   font-weight: 600;
   line-height: 1.1;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -203,12 +230,12 @@ img {
     opacity 140ms $ease-suave;
 
   &--primario {
-    background-color: $color-verde-carreras;
-    border-color: $color-verde-carreras;
-    color: $color-marfil;
+    background-color: var(--sup-acento, #{$color-marfil});
+    border-color: var(--sup-acento, #{$color-marfil});
+    color: var(--sup-fondo, #{$color-verde-carreras});
 
     &:hover {
-      opacity: 0.92;
+      opacity: 0.9;
     }
   }
 
@@ -224,17 +251,19 @@ img {
 
   &--terciario {
     background-color: transparent;
-    border-color: $color-verde-carreras;
-    color: $color-verde-carreras;
+    border-color: currentColor;
+    color: var(--sup-texto, #{$color-marfil});
 
     &:hover {
-      background-color: $color-tinte-verde;
+      background-color: color-mix(in srgb, currentColor 10%, transparent);
     }
   }
 
   &--alerta {
     background-color: $color-burdeos;
-    border-color: $color-burdeos;
+    border-color: $color-marfil;
+    outline: 1px solid $color-marfil;
+    outline-offset: -3px;
     color: $color-marfil;
 
     &:hover {
@@ -255,46 +284,52 @@ img {
   gap: $space-xs;
 
   &__etiqueta {
-    font-family: $font-label;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: $color-cuero-conac;
+    @include tipo-etiqueta;
+    color: var(--sup-suave, #{$tinta-suave});
   }
 
   &__entrada {
     width: 100%;
     min-height: 48px;
-    padding: $space-sm 0;
+    padding: $space-sm 2px;
     border: none;
-    border-bottom: 1px solid $color-tinta;
+    border-bottom: 1.5px solid currentColor;
     border-radius: 0;
     background-color: transparent;
-    color: $color-tinta;
+    color: inherit;
     font-family: $font-body;
-    font-size: 16px;
+    font-stretch: 100%;
+    font-variation-settings: 'wdth' 100;
+    font-size: $tipo-16;
     line-height: 1.5;
-    transition: border-color 140ms $ease-suave;
+    transition:
+      border-color 140ms $ease-suave,
+      background-color 140ms $ease-suave;
+
+    option {
+      color: $color-tinta;
+      background-color: $color-marfil;
+    }
 
     &::placeholder {
-      color: $color-tinta;
+      color: currentColor;
       opacity: 0.55;
     }
 
     &:focus {
       outline: none;
-      border-bottom: 2px solid $color-cuero-conac;
+      border-bottom: 3px solid var(--sup-foco, #{$color-cuero-conac});
+      background-color: rgba(163, 106, 58, 0.08);
     }
 
     &--invalida {
-      border-bottom: 2px solid $color-burdeos;
+      border-bottom: 3px solid $color-burdeos;
     }
   }
 
   &__error {
     margin: 0;
-    font-size: 14px;
+    font-size: $tipo-14;
     line-height: 1.4;
     color: $color-burdeos;
   }
@@ -302,15 +337,12 @@ img {
 
 // Placas rectangulares (12–16% tinte) y Dorsales circulares (72px, borde 3px)
 .placa-semantica {
+  @include tipo-etiqueta;
   display: inline-flex;
   align-items: center;
-  padding: 5px 10px;
+  padding: 4px 10px;
   border-radius: $radius-placa;
-  font-family: $font-label;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
 
   &--verde {
     background-color: $color-tinte-verde;
@@ -329,6 +361,7 @@ img {
 }
 
 .dorsal-circular {
+  @include tipo-display;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -336,12 +369,10 @@ img {
   height: 72px;
   flex-shrink: 0;
   border-radius: $radius-circular;
-  border: 3px solid $color-verde-carreras;
+  border: 3px solid $color-tinta;
   background-color: $color-marfil;
   color: $color-tinta;
-  font-family: $font-display;
-  font-size: 28px;
-  font-weight: 600;
+  font-size: 26px;
   line-height: 1;
   font-variant-numeric: tabular-nums lining-nums;
 
@@ -351,15 +382,26 @@ img {
   }
 }
 
-// Tarjetas de tramo (Verde carreras, cabecera en cursiva, placa cromada y 3 columnas)
+// Tarjetas de tramo (Tinta #141816, filete cromado superior 3px, 3 columnas)
 .tarjeta-tramo {
+  @include superficie($color-tinta, $color-marfil, $marfil-suave, $color-marfil, $color-marfil);
+  position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: $space-md;
   padding: $space-lg;
-  background-color: $color-verde-carreras;
-  color: $color-marfil;
-  border-radius: $radius-control;
+  border-radius: $radius-placa;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 3px;
+    background: $gradiente-cromo;
+  }
 
   &__cabecera {
     display: flex;
@@ -370,35 +412,25 @@ img {
   }
 
   &__codigo {
+    @include tipo-display;
     margin: 0 0 $space-xs;
-    font-family: $font-label;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font-size: $tipo-36;
     color: $color-tolerancia-ok;
   }
 
   &__titulo {
+    @include tipo-titulo;
     margin: 0;
-    font-family: $font-display;
-    font-style: italic;
-    font-size: 26px;
-    font-weight: 500;
-    line-height: 1.15;
-    color: $color-marfil;
+    font-size: $tipo-24;
+    color: inherit;
   }
 
   &__estado {
+    @include tipo-etiqueta;
     padding: 4px 10px;
     border: 2px solid transparent;
     border-image: $gradiente-cromo 1;
-    font-family: $font-label;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: $color-marfil;
+    color: inherit;
   }
 
   &__metricas {
@@ -406,27 +438,23 @@ img {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: $space-sm;
     padding-top: $space-md;
-    border-top: 1px solid rgba(238, 232, 220, 0.24);
+    border-top: 1px solid $filete-marfil;
   }
 
   &__dato {
+    @include tipo-display;
     margin: 2px 0 0;
-    font-family: $font-label;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: $tipo-21;
+    font-weight: 700;
+    line-height: 1.15;
     font-variant-numeric: tabular-nums lining-nums;
-    color: $color-marfil;
+    color: inherit;
   }
 
   &__etiqueta {
+    @include tipo-etiqueta;
     margin: 0;
-    font-family: $font-label;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: $color-marfil;
-    opacity: 0.8;
+    color: var(--sup-suave, #{$marfil-suave});
   }
 }
 
@@ -458,7 +486,7 @@ img {
     gap: $space-xs $space-md;
     padding: $space-md;
     border: 1px solid $color-filete-tinta;
-    border-radius: $radius-control;
+    border-radius: $radius-placa;
 
     @media (min-width: $bp-tablet) {
       display: table-row;
@@ -474,22 +502,18 @@ img {
   }
 
   &__encabezado {
+    @include tipo-etiqueta;
     padding: $space-sm $space-md;
-    border-bottom: 2px solid $color-tinta;
-    font-family: $font-label;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    border-bottom: 2px solid currentColor;
     text-align: left;
-    color: $color-tinta;
+    color: inherit;
   }
 
   &__celda {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    font-size: 16px;
+    font-size: $tipo-16;
 
     @media (min-width: $bp-tablet) {
       display: table-cell;
@@ -512,12 +536,8 @@ img {
   }
 
   &__movil {
-    font-family: $font-label;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: $color-cuero-conac;
+    @include tipo-etiqueta;
+    color: var(--sup-suave, #{$tinta-suave});
 
     @media (min-width: $bp-tablet) {
       display: none;

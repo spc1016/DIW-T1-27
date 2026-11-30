@@ -15,7 +15,7 @@ describe('CuadroInstrumentos', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.instrumento__esfera')).toBeTruthy();
     expect(el.querySelector('.instrumento__tripmaster')).toBeTruthy();
-    expect(el.textContent).toContain('DENTRO DE TOLERANCIA (±0,5 s)');
+    expect(el.textContent).toContain('Dentro de tolerancia (±0,5 s)');
     expect(el.querySelector('.instrumento__estado--ok')).toBeTruthy();
   });
 
@@ -30,7 +30,7 @@ describe('CuadroInstrumentos', () => {
 
     btnFuera?.click();
     fixture.detectChanges();
-    expect(el.textContent).toContain('FUERA DE TOLERANCIA (> ±0,5 s)');
+    expect(el.textContent).toContain('Fuera de tolerancia (> ±0,5 s)');
     expect(el.querySelector('.instrumento__estado--fuera')).toBeTruthy();
     expect((el.querySelector('.instrumento__aguja') as HTMLElement).style.transform).toContain(
       '56deg',

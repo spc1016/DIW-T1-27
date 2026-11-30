@@ -9,6 +9,12 @@
     grid-template-columns: auto 1fr;
     align-items: center;
   }
+
+  .dorsal-circular {
+    width: 120px;
+    height: 120px;
+    font-size: $tipo-36;
+  }
 }
 
 .no-encontrado__cuerpo {
@@ -17,18 +23,14 @@
   gap: $space-sm;
 }
 
-.no-encontrado__etiqueta {
-  color: $color-tolerancia-fuera;
-}
-
 .no-encontrado__titulo {
+  @include tipo-titulo;
   margin: 0;
-  font-size: 26px;
-  line-height: 1.15;
-  color: $color-marfil;
+  font-size: $tipo-24;
+  color: inherit;
 }
 
 .no-encontrado__texto {
   margin: 0;
-  color: $color-marfil;
+  color: var(--sup-suave, #{$marfil-suave});
 }

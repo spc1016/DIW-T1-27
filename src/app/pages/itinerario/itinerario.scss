@@ -1,34 +1,36 @@
 @use 'variables' as *;
 
 .itinerario__subnav {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: $space-md;
-  margin-bottom: $space-lg;
-  border-bottom: 1px solid $color-filete-tinta;
+  gap: $space-sm;
+  margin-bottom: $space-xl;
 }
 
 .itinerario__pestana {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 48px;
-  padding: $space-xs $space-sm;
-  border-bottom: 2px solid transparent;
-  color: $color-tinta;
-  font-family: $font-label;
-  font-size: 13px;
+  padding: 12px 20px;
+  border: 2px solid $color-marfil;
+  border-radius: $radius-placa;
+  background-color: transparent;
+  color: $color-marfil;
+  font-family: $font-body;
+  font-size: $tipo-16;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   text-decoration: none;
-  transition: border-color 140ms $ease-suave;
+  transition:
+    background-color 140ms $ease-suave,
+    color 140ms $ease-suave;
 
   &:hover {
-    border-bottom-color: $color-verde-carreras;
+    background-color: rgba(238, 232, 220, 0.12);
   }
 
   &.activo {
-    border-bottom-color: $color-cuero-conac;
+    background-color: $color-marfil;
     color: $color-verde-carreras;
   }
 }

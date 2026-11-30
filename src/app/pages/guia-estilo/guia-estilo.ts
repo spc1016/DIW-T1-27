@@ -8,6 +8,7 @@ interface MuestraColorEd1 {
   nombre: string;
   hex: string;
   proporcion: string;
+  peso: number;
   uso: string;
 }
 
@@ -37,44 +38,49 @@ export class GuiaEstilo {
     etiquetaTecnica: 'MANUAL DE IDENTIDAD · ED. I (1925–1975)',
     titulo: 'Guía de estilos · Regularidad Clásica',
     subtitulo:
-      'El tiempo exacto, con la elegancia de antes. Sistema de cinco colores, acabado cromado, tipografía de carrocero y biblioteca oficial de componentes.',
+      'Fondo verde carreras, hojas de papel marfil para lectura y tipografía variable Archivo en tres anchuras (Expanded 125%, normal 100% y Condensed 75%).',
   };
 
   protected readonly paleta: readonly MuestraColorEd1[] = [
     {
-      rol: 'Neutro claro',
-      nombre: 'Marfil',
-      hex: '#EEE8DC',
-      proporcion: '52%',
-      uso: 'Fondo principal de página y esferas analógicas de reloj.',
-    },
-    {
-      rol: 'Primario',
+      rol: 'Fondo general',
       nombre: 'Verde carreras',
       hex: '#1F3B2D',
-      proporcion: '26%',
-      uso: 'Cabeceras, acciones principales y tarjetas de tramos.',
+      proporcion: '45%',
+      peso: 45,
+      uso: 'Fondo general, cabecera y portada.',
     },
     {
-      rol: 'Neutro oscuro',
+      rol: 'Hojas de lectura',
+      nombre: 'Marfil',
+      hex: '#EEE8DC',
+      proporcion: '30%',
+      peso: 30,
+      uso: 'Hojas de lectura (formularios, fichas, tablas) y texto sobre verde.',
+    },
+    {
+      rol: 'Tinta e instrumentos',
       nombre: 'Tinta',
       hex: '#141816',
-      proporcion: '12%',
-      uso: 'Tipografía principal, tripmaster digital y pie de página.',
+      proporcion: '15%',
+      peso: 15,
+      uso: 'Texto sobre hoja, instrumentos, tarjetas de tramo y pie.',
     },
     {
-      rol: 'Acento',
+      rol: 'Acento táctil',
       nombre: 'Cuero coñac',
       hex: '#A36A3A',
       proporcion: '6%',
-      uso: 'Etiquetas (eyebrows), estados de foco, detalles de costura y fila líder.',
+      peso: 6,
+      uso: 'Foco sobre marfil, fila líder y bisel del logotipo.',
     },
     {
-      rol: 'Acento',
+      rol: 'Acento de alerta',
       nombre: 'Burdeos',
       hex: '#6B1F2A',
       proporcion: '4%',
-      uso: 'Penalizaciones, alertas, estados fuera de tolerancia y directos.',
+      peso: 4,
+      uso: 'Directo, alertas, penalizaciones y 404.',
     },
   ];
 
@@ -108,38 +114,38 @@ export class GuiaEstilo {
   protected readonly escalaTipografica: readonly MuestraTipografiaEd1[] = [
     {
       nivel: 'Display',
-      familia: 'Bodoni Moda · 40px–88px · 500',
-      tamano: '1.05–1.15',
+      familia: 'Archivo Expanded (wdth 125) · 32–72px · 800',
+      tamano: '0.95',
       clase: 'guia__display',
       ejemplo: 'Rally Histórico de Regularidad',
     },
     {
       nivel: 'H2',
-      familia: 'Bodoni Moda · 32px–52px',
-      tamano: '1.1',
+      familia: 'Archivo SemiExpanded (wdth 112) · 24–36px · 700',
+      tamano: '1.05',
       clase: 'guia__h2',
       ejemplo: 'Laca, piel y metal',
     },
     {
-      nivel: 'H3 (Cursiva emocional)',
-      familia: 'Bodoni Moda · 26px · italic',
-      tamano: '1.15',
-      clase: 'guia__h3 titulo-cursiva',
-      ejemplo: 'TC-03 · Subida al Puerto de Navacerrada',
+      nivel: 'H3',
+      familia: 'Archivo · 21px · 600',
+      tamano: '1.2',
+      clase: 'guia__h3',
+      ejemplo: 'Subida al Puerto de Navacerrada',
     },
     {
       nivel: 'Cuerpo',
-      familia: 'Barlow · 16px · 400',
+      familia: 'Archivo · 16px · 400',
       tamano: '1.55',
       clase: 'guia__cuerpo',
       ejemplo: 'Salida del tramo 3 a las 09:40. Media impuesta: 42 km/h. Buena ruta.',
     },
     {
-      nivel: 'Etiqueta + Tabular',
-      familia: 'Barlow Condensed · 11px–12px · 600 · +0.18em',
-      tamano: '1.25',
+      nivel: 'Etiqueta',
+      familia: 'Archivo Condensed (wdth 75) · 14px · 600',
+      tamano: '1.3',
       clase: 'etiqueta-ed1 numero-tabular',
-      ejemplo: 'DORSAL 14 · PARCIAL 14.20 KM · DESVIACIÓN +0.1 S',
+      ejemplo: 'Dorsal 14, parcial 14,20 km, desviación +0,1 s',
     },
   ];
 

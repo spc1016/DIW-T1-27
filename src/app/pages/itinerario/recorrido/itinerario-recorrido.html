@@ -1,23 +1,20 @@
 <div class="recorrido__bloques">
   <article class="panel-directo recorrido__directo">
     <div>
-      <p class="etiqueta-ed1 recorrido__etiqueta-burdeos">SEGUIMIENTO EN DIRECTO · TRAMO 3</p>
-      <h2 class="recorrido__titulo titulo-cursiva">Control Secreto · Puerto de Navacerrada</h2>
+      <p class="recorrido__etiqueta-burdeos">En directo: tramo 3</p>
+      <h2 class="recorrido__titulo">Control secreto en el Puerto de Navacerrada</h2>
       <p class="recorrido__texto numero-tabular">
         Salida del tramo 3 a las 09:40. Media impuesta: 42 km/h. Buena ruta.
       </p>
     </div>
-    <span class="placa-semantica recorrido__estado-directo">EN CURSO · ±0,1 S</span>
+    <span class="placa-semantica recorrido__estado-directo">En curso, ±0,1 s</span>
   </article>
 
   <article class="marco-sobrio recorrido__mapa-marco">
     <div class="recorrido__mapa-cabecera">
-      <div>
-        <p class="etiqueta-ed1">TRAZADO OFICIAL · ETAPAS DE LA RUTA</p>
-        <h2 class="recorrido__mapa-titulo titulo-cursiva">Mapa de Tramos y Puntos de Control</h2>
-      </div>
+      <h2 class="recorrido__mapa-titulo">Mapa de tramos y controles</h2>
       <p class="etiqueta-ed1 numero-tabular">
-        {{ mapaEtapas.distanciaTotal }} · {{ mapaEtapas.controlesTotales }}
+        {{ mapaEtapas.distanciaTotal }}, {{ mapaEtapas.controlesTotales }}
       </p>
     </div>
     <img
@@ -30,9 +27,9 @@
   </article>
 
   <article class="marco-sobrio recorrido__tabla-marco">
-    <p class="etiqueta-ed1">CLASIFICACIÓN PROVISIONAL · TIEMPOS A LA DÉCIMA</p>
+    <h2 class="recorrido__tabla-titulo">Clasificación provisional</h2>
     @if (estadoCarga() === 'cargando') {
-      <p aria-live="polite">Cargando clasificación provisional desde el archivo local.</p>
+      <p aria-live="polite">Cargando clasificación provisional desde el archivo local…</p>
     } @else if (estadoCarga() === 'error') {
       <p role="alert">No se ha podido consultar la clasificación provisional.</p>
     } @else if (filas().length === 0) {
@@ -52,26 +49,26 @@
           @for (fila of filas(); track fila.dorsal) {
             <tr class="tabla-clasificacion__fila" [class.tabla-clasificacion__lider]="fila.esLider">
               <td class="tabla-clasificacion__celda tabla-clasificacion__num">
-                <span class="tabla-clasificacion__movil">POS.</span>
+                <span class="tabla-clasificacion__movil">Pos.</span>
                 {{ fila.posicion }}
               </td>
               <td class="tabla-clasificacion__celda tabla-clasificacion__num">
-                <span class="tabla-clasificacion__movil">DORSAL</span>
+                <span class="tabla-clasificacion__movil">Dorsal</span>
                 {{ fila.dorsal }}
               </td>
               <td class="tabla-clasificacion__celda">
-                <span class="tabla-clasificacion__movil">EQUIPO</span>
+                <span class="tabla-clasificacion__movil">Equipo</span>
                 {{ fila.equipo }}
               </td>
               <td class="tabla-clasificacion__celda">
-                <span class="tabla-clasificacion__movil">VEHÍCULO</span>
+                <span class="tabla-clasificacion__movil">Vehículo</span>
                 {{ fila.vehiculo }}
               </td>
               <td
                 class="tabla-clasificacion__celda tabla-clasificacion__num"
                 [class.tabla-clasificacion__penalizacion]="fila.penalizado"
               >
-                <span class="tabla-clasificacion__movil">DESVIACIÓN</span>
+                <span class="tabla-clasificacion__movil">Desviación</span>
                 {{ fila.desviacion }}
               </td>
             </tr>

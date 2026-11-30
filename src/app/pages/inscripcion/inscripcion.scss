@@ -33,10 +33,6 @@
   display: flex;
   flex-direction: column;
   gap: $space-xs;
-
-  .etiqueta-ed1 {
-    color: $color-marfil;
-  }
 }
 
 .inscripcion__campos {
@@ -74,7 +70,7 @@
   padding-block: $space-xs;
   font-size: 15px;
   line-height: 1.45;
-  color: $color-tinta;
+  color: inherit;
   cursor: pointer;
 
   input {
@@ -97,6 +93,7 @@
   display: flex;
   flex-direction: column;
   gap: $space-md;
+  padding-top: $space-sm;
 
   @media (min-width: $bp-tablet) {
     grid-column: span 8;
@@ -108,33 +105,54 @@
 }
 
 .inscripcion__titulo {
+  @include tipo-titulo;
   margin: 0;
-  font-size: 26px;
-  line-height: 1.15;
+  font-size: $tipo-24;
+  color: inherit;
 }
 
 .inscripcion__texto {
   margin: 0;
-  font-size: 16px;
+  font-size: $tipo-16;
   line-height: 1.55;
+  color: var(--sup-suave, #{$tinta-suave});
 }
 
 .inscripcion__datos {
   display: flex;
   flex-direction: column;
+  margin: 0;
   border-top: 1px solid $color-filete-tinta;
+
+  &--verde {
+    border-top-color: $filete-marfil;
+
+    .inscripcion__dato-fila {
+      border-bottom-color: $filete-marfil;
+    }
+  }
 }
 
 .inscripcion__dato-fila {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: $space-xs;
+  align-items: baseline;
+  gap: $space-xs $space-md;
   padding-block: $space-sm;
   border-bottom: 1px solid $color-filete-tinta;
-  font-family: $font-label;
-  font-size: 13px;
-  letter-spacing: 0.14em;
+}
+
+.inscripcion__dato-etiqueta {
+  @include tipo-etiqueta;
+  color: var(--sup-suave, #{$tinta-suave});
+}
+
+.inscripcion__dato-valor {
+  margin: 0;
+  font-size: $tipo-16;
+  font-weight: 600;
+  color: inherit;
 }
 
 .inscripcion__guardados {
@@ -190,16 +208,17 @@
 }
 
 .inscripcion__guardado-modelo {
+  @include tipo-titulo;
   margin: 0;
-  font-size: 22px;
-  line-height: 1.15;
+  font-size: $tipo-21;
+  color: inherit;
 }
 
 .inscripcion__guardado-detalle {
   margin: 0;
-  font-size: 15px;
+  font-size: $tipo-14;
   line-height: 1.45;
-  color: $color-tinta;
+  color: var(--sup-suave, #{$tinta-suave});
 }
 
 .inscripcion__guardado-acciones {

@@ -1,29 +1,68 @@
 @use 'variables' as *;
 
-.inicio__cita {
-  display: block;
-  margin-top: $space-xs;
-  font-size: 24px;
-  color: $color-verde-carreras;
+@keyframes revelar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.inicio__hero {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $space-md $gutter-mobile;
+  padding-block: $space-xl $space-lg;
 
   @media (min-width: $bp-tablet) {
-    font-size: 28px;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: $space-lg $gutter-tablet;
+  }
+
+  @media (min-width: $bp-desktop) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: $space-lg $gutter-desktop;
+    padding-block: $space-2xl $space-xl;
+  }
+}
+
+.inicio__titulo {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: clamp(2rem, 0.9rem + 4.6vw, 4.5rem);
+  max-width: 16ch;
+}
+
+.inicio__entradilla {
+  grid-column: 1 / -1;
+  margin: 0;
+  max-width: 58ch;
+  font-size: $tipo-18;
+  color: var(--sup-suave, #{$marfil-suave});
+
+  @media (min-width: $bp-desktop) {
+    grid-column: 1 / span 7;
+  }
+}
+
+.inicio__acciones {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+  align-items: center;
+
+  @media (min-width: $bp-desktop) {
+    grid-column: 8 / -1;
+    justify-content: flex-end;
+    align-self: end;
   }
 }
 
 .inicio__principal {
-  grid-column: span 4;
-  display: flex;
-  flex-direction: column;
-  gap: $space-md;
-
-  @media (min-width: $bp-tablet) {
-    grid-column: span 8;
-  }
-
-  @media (min-width: $bp-desktop) {
-    grid-column: span 12;
-  }
+  margin-bottom: $space-xl;
 }
 
 .inicio__banner {
@@ -35,100 +74,105 @@
 
 .inicio__banner-imagen {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  border: 1px solid $color-filete-tinta;
-  border-radius: $radius-control;
+  border-radius: $radius-placa;
+  animation: revelar 900ms $ease-suave 120ms both;
+
+  @media (min-width: $bp-desktop) {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+.inicio__banner-pie,
+.inicio__acceso-texto,
+.inicio__vehiculo-resumen {
+  margin: 0;
+  color: var(--sup-suave, #{$marfil-suave});
 }
 
 .inicio__banner-pie {
-  font-family: $font-label;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: $color-cuero-conac;
-}
-
-.inicio__cabecera-bloque {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: $space-sm;
+  font-size: $tipo-14;
 }
 
 .inicio__lateral {
-  grid-column: span 4;
+  margin-bottom: $space-2xl;
+}
+
+.inicio__accesos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: $space-md;
+  gap: $space-md $gutter-mobile;
 
   @media (min-width: $bp-tablet) {
-    grid-column: span 8;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-lg $gutter-tablet;
   }
 
   @media (min-width: $bp-desktop) {
-    grid-column: span 12;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  @media (min-width: $bp-wide) {
-    gap: $space-lg;
+    gap: $space-lg $gutter-desktop;
   }
 }
 
-.inicio__modulo {
+.inicio__acceso-enlace,
+.inicio__vehiculo-enlace {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: $space-sm;
+  color: inherit;
+  text-decoration: none;
 }
 
-.inicio__modulo-titulo {
-  margin: 0;
-  font-size: 24px;
-  line-height: 1.15;
-  color: $color-tinta;
+.inicio__acceso-enlace {
+  gap: $space-xs;
+  padding-block: $space-md;
+  border-top: 1px solid $filete-marfil;
+
+  &:hover .inicio__acceso-titulo,
+  &:focus-visible .inicio__acceso-titulo {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
-.inicio__modulo-texto {
+.inicio__acceso-titulo,
+.inicio__seccion-titulo,
+.inicio__vehiculo-modelo {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
-  color: $color-tinta;
-  opacity: 0.88;
+}
+
+.inicio__acceso-titulo,
+.inicio__vehiculo-modelo {
+  font-size: $tipo-21;
+  font-weight: 600;
 }
 
 .inicio__destacados,
 .inicio__encuentro {
-  margin-top: $space-2xl;
-  padding-top: $space-lg;
-  border-top: 1px solid $color-filete-tinta;
+  margin-top: 64px;
 }
 
 .inicio__seccion-cabecera {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   gap: $space-md;
   margin-bottom: $space-lg;
 }
 
 .inicio__seccion-titulo {
-  margin: $space-xs 0 0;
-  font-family: $font-display;
-  font-size: 28px;
-  font-weight: 500;
-  line-height: 1.1;
-  color: $color-tinta;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+}
 
-  @media (min-width: $bp-tablet) {
-    font-size: 34px;
-  }
+.inicio__encuentro .inicio__seccion-titulo {
+  margin-bottom: $space-lg;
+}
+
+.inicio__modulo-texto {
+  margin: 0;
 }
 
 .inicio__vehiculo {
@@ -136,23 +180,39 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: $space-sm;
+  gap: $space-xs;
+}
+
+.inicio__vehiculo-enlace {
+  width: 100%;
+
+  &:hover .inicio__vehiculo-modelo,
+  &:focus-visible .inicio__vehiculo-modelo {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.inicio__vehiculo-foto {
+  position: relative;
+  width: 100%;
 }
 
 .inicio__vehiculo-imagen {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
-  border: 1px solid $color-filete-tinta;
-  border-radius: $radius-control;
+  border-radius: $radius-placa;
 }
 
-.inicio__vehiculo-meta {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  align-items: center;
-  gap: $space-sm;
+.inicio__dorsal {
+  position: absolute;
+  left: $space-md;
+  bottom: -36px;
+}
+
+.inicio__vehiculo-modelo {
+  margin-top: $space-2xl;
 }
 
 .inicio__encuentro-caja {
@@ -162,18 +222,17 @@
   align-items: center;
 
   @media (min-width: $bp-tablet) {
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: 1.3fr 1fr;
   }
 
   @media (min-width: $bp-wide) {
-    grid-template-columns: 1.4fr 1fr;
     gap: $space-xl;
   }
 }
 
 .inicio__mapa-marco {
   border: 1px solid $color-filete-tinta;
-  border-radius: $radius-control;
+  border-radius: $radius-placa;
   overflow: hidden;
   background-color: $color-marfil;
 }
@@ -203,7 +262,6 @@
 
 .inicio__encuentro-valor {
   margin: 0;
-  font-size: 16px;
+  font-size: $tipo-18;
   line-height: 1.45;
-  color: $color-tinta;
 }

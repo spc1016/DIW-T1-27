@@ -88,7 +88,7 @@ describe('Catalogo', () => {
     imagenes.forEach((img) => expect(img.getAttribute('alt')?.trim().length).toBeGreaterThan(5));
     expect(el.textContent).toContain('210 CV · 2.687 cc');
     expect(el.querySelector('.catalogo__contador')?.textContent).toContain(
-      'MOSTRANDO 4 DE 4 DORSALES',
+      'Mostrando 4 de 4 dorsales',
     );
 
     const input = el.querySelector('#catalogo-busqueda') as HTMLInputElement;
@@ -98,7 +98,7 @@ describe('Catalogo', () => {
 
     expect(el.querySelectorAll('.catalogo__tarjeta').length).toBe(1);
     expect(el.querySelector('.catalogo__contador')?.textContent).toContain(
-      'MOSTRANDO 1 DE 4 DORSALES',
+      'Mostrando 1 de 4 dorsales',
     );
 
     input.value = '014';
