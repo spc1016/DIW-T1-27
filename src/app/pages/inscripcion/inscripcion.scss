@@ -23,6 +23,22 @@
   gap: $space-sm;
 }
 
+.inscripcion__placas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+}
+
+.inscripcion__aviso-error {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+
+  .etiqueta-ed1 {
+    color: $color-marfil;
+  }
+}
+
 .inscripcion__campos {
   display: grid;
   grid-template-columns: 1fr;
@@ -119,4 +135,75 @@
   font-family: $font-label;
   font-size: 13px;
   letter-spacing: 0.14em;
+}
+
+.inscripcion__guardados {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  @media (min-width: $bp-tablet) {
+    grid-column: span 8;
+  }
+
+  @media (min-width: $bp-desktop) {
+    grid-column: span 12;
+  }
+}
+
+.inscripcion__guardados-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid $color-filete-tinta;
+}
+
+.inscripcion__guardado-item {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  padding-block: $space-md;
+  border-bottom: 1px solid $color-filete-tinta;
+
+  @media (min-width: $bp-tablet) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.inscripcion__guardado-info {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-md;
+
+  @media (min-width: $bp-tablet) {
+    align-items: center;
+  }
+}
+
+.inscripcion__guardado-meta {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.inscripcion__guardado-modelo {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.inscripcion__guardado-detalle {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: $color-tinta;
+}
+
+.inscripcion__guardado-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
 }

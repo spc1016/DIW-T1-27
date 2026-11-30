@@ -2,9 +2,14 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { PageShellMeta } from '../../navegacion-service';
+import { VehiculoService } from '../../vehiculo-service';
 
 export interface SolicitudInscripcion {
   referencia: string;
+  dorsal: string;
+  vehiculoId: number | null;
+  guardadoLocal: boolean;
+  actualizado: boolean;
   piloto: string;
   copiloto: string;
   email: string;
@@ -49,6 +54,7 @@ const MENSAJES_ERROR: Record<CampoInscripcion, string> = {
 })
 export class Inscripcion {
   private readonly fb = inject(FormBuilder);
+  private readonly vehiculoService = inject(VehiculoService);
 
   protected readonly cabecera: PageShellMeta = {
     etiquetaTecnica: 'CARNET DE RUTA · VERIFICACIONES ADMINISTRATIVAS',
@@ -89,6 +95,8 @@ export class Inscripcion {
 
   protected readonly intentado = signal(false);
   protected readonly resguardo = signal<SolicitudInscripcion | null>(null);
+  protected readonly errorAlmacenamiento = signal<string | null>(null);
+  protected readonly vehiculosGuardados = this.vehiculoService.vehiculosInscritosLocales;
 
   protected esInvalido(campo: CampoInscripcion): boolean {
     const control = this.formulario.controls[campo];
@@ -102,14 +110,14 @@ export class Inscripcion {
   protected enviarInscripcion(): void {
     this.intentado.set(true);
     this.formulario.markAllAsTouched();
+    this.errorAlmacenamiento.set(null);
 
     if (this.formulario.invalid) {
       return;
     }
 
     const v = this.formulario.getRawValue();
-    this.resguardo.set({
-      referencia: `REG-2026-${String(v.anio ?? 1973).slice(-2)}7`,
+    const datosLimpios = {
       piloto: v.piloto.trim(),
       copiloto: v.copiloto.trim(),
       email: v.email.trim(),
@@ -119,12 +127,40 @@ export class Inscripcion {
       categoria: v.categoria,
       potencia: v.potencia.trim(),
       pasaporteFiva: v.pasaporteFiva.trim().toUpperCase(),
+    };
+
+    const resultado = this.vehiculoService.guardarVehiculoInscrito(datosLimpios);
+
+    if (resultado.ok && resultado.vehiculo) {
+      this.resguardo.set({
+        referencia: resultado.vehiculo.referencia,
+        dorsal: resultado.vehiculo.dorsal,
+        vehiculoId: resultado.vehiculo.id,
+        guardadoLocal: true,
+        actualizado: resultado.actualizado,
+        ...datosLimpios,
+      });
+      return;
+    }
+
+    this.errorAlmacenamiento.set(
+      resultado.error ?? 'No se pudo guardar el vehículo en el almacenamiento local del navegador.',
+    );
+
+    this.resguardo.set({
+      referencia: `REG-2026-${String(datosLimpios.anio).slice(-2)}00`,
+      dorsal: 'PENDIENTE',
+      vehiculoId: null,
+      guardadoLocal: false,
+      actualizado: false,
+      ...datosLimpios,
     });
   }
 
   protected nuevaInscripcion(): void {
     this.resguardo.set(null);
     this.intentado.set(false);
+    this.errorAlmacenamiento.set(null);
     this.formulario.reset({
       piloto: '',
       copiloto: '',
@@ -137,5 +173,43 @@ export class Inscripcion {
       pasaporteFiva: '',
       aceptaReglamento: false,
     });
+  }
+
+  protected eliminarVehiculoLocal(id: number): void {
+    const eliminado = this.vehiculoService.eliminarVehiculoInscrito(id);
+    if (!eliminado) {
+      this.errorAlmacenamiento.set(
+        'No se pudo eliminar el registro seleccionado del almacenamiento local.',
+      );
+      return;
+    }
+
+    this.errorAlmacenamiento.set(null);
+    const actual = this.resguardo();
+    if (actual?.vehiculoId === id) {
+      this.resguardo.set({
+        ...actual,
+        vehiculoId: null,
+        guardadoLocal: false,
+      });
+    }
+  }
+
+  protected limpiarVehiculosLocales(): void {
+    const limpio = this.vehiculoService.limpiarVehiculosInscritos();
+    if (!limpio) {
+      this.errorAlmacenamiento.set('No se pudo vaciar el almacenamiento local de inscripciones.');
+      return;
+    }
+
+    this.errorAlmacenamiento.set(null);
+    const actual = this.resguardo();
+    if (actual?.guardadoLocal) {
+      this.resguardo.set({
+        ...actual,
+        vehiculoId: null,
+        guardadoLocal: false,
+      });
+    }
   }
 }

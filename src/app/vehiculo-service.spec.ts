@@ -1,7 +1,13 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { VehiculoMuestra, VehiculoService } from './vehiculo-service';
+import { vi } from 'vitest';
+import {
+  CLAVE_VEHICULOS_LOCAL_STORAGE,
+  DatosInscripcionVehiculo,
+  VehiculoMuestra,
+  VehiculoService,
+} from './vehiculo-service';
 
 const MOCK_VEHICULOS: readonly VehiculoMuestra[] = [
   {
@@ -45,11 +51,24 @@ const MOCK_VEHICULOS: readonly VehiculoMuestra[] = [
   },
 ];
 
+const EJEMPLO_INSCRIPCION: DatosInscripcionVehiculo = {
+  piloto: 'Manuel Valdés',
+  copiloto: 'Clara Serrano',
+  email: 'equipo@classicmotor.es',
+  telefono: '600123456',
+  modelo: 'Seat 1430 FU 1600',
+  anio: 1974,
+  categoria: 'TURISMO HISTÓRICO',
+  potencia: '95 CV',
+  pasaporteFiva: 'FIVA-1974-099',
+};
+
 describe('VehiculoService', () => {
   let service: VehiculoService;
   let httpMock: HttpTestingController;
 
   beforeEach(() => {
+    localStorage.clear();
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
@@ -59,6 +78,8 @@ describe('VehiculoService', () => {
 
   afterEach(() => {
     httpMock.verify();
+    localStorage.clear();
+    vi.restoreAllMocks();
   });
 
   it('debe cargar los vehículos desde /data/vehiculos.json y devolver todos sin filtro', () => {
@@ -98,5 +119,109 @@ describe('VehiculoService', () => {
     expect(service.estadoCarga()).toBe('error');
     expect(service.obtenerTodas()).toEqual([]);
     expect(service.idSiguiente(1)).toBe(0);
+  });
+
+  it('debe guardar vehículos en localStorage, acumularlos y rehidratarlos en una nueva instancia', () => {
+    httpMock.expectOne('/data/vehiculos.json').flush(MOCK_VEHICULOS);
+
+    const primero = service.guardarVehiculoInscrito(EJEMPLO_INSCRIPCION);
+    expect(primero.ok).toBe(true);
+    expect(primero.actualizado).toBe(false);
+    expect(primero.vehiculo?.id).toBe(100);
+    expect(primero.vehiculo?.dorsal).toBe('54');
+    expect(primero.vehiculo?.tono).toBe('burdeos');
+    expect(primero.vehiculo?.imagen).toBe('/img/vehiculo-burdeos.svg');
+
+    const segundo = service.guardarVehiculoInscrito({
+      ...EJEMPLO_INSCRIPCION,
+      modelo: 'Mini Cooper 1300',
+      anio: 1969,
+      categoria: 'SPORT CLÁSICO',
+      pasaporteFiva: 'FIVA-1969-055',
+    });
+    expect(segundo.ok).toBe(true);
+    expect(segundo.vehiculo?.id).toBe(101);
+    expect(segundo.vehiculo?.dorsal).toBe('55');
+    expect(segundo.vehiculo?.tono).toBe('verde');
+
+    const bruto = localStorage.getItem(CLAVE_VEHICULOS_LOCAL_STORAGE);
+    expect(bruto).toBeTruthy();
+    expect(JSON.parse(bruto ?? '[]').length).toBe(2);
+
+    const fichaPublica = service.obtenerPorId(100);
+    expect(fichaPublica?.modelo).toBe('Seat 1430 FU 1600');
+    expect(fichaPublica?.resumen).not.toContain(EJEMPLO_INSCRIPCION.email);
+    expect(fichaPublica?.historial).not.toContain(EJEMPLO_INSCRIPCION.telefono);
+
+    // Simular recarga creando nueva instancia del servicio
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    const nuevoServicio = TestBed.inject(VehiculoService);
+    const nuevoHttpMock = TestBed.inject(HttpTestingController);
+    nuevoHttpMock.expectOne('/data/vehiculos.json').flush(MOCK_VEHICULOS);
+
+    expect(nuevoServicio.vehiculosInscritosLocales().length).toBe(2);
+    expect(nuevoServicio.obtenerTodas().length).toBe(5);
+    expect(nuevoServicio.obtenerPorId(101)?.modelo).toBe('Mini Cooper 1300');
+    httpMock = nuevoHttpMock;
+  });
+
+  it('debe actualizar sin duplicar cuando coincide el pasaporte FIVA y permitir eliminar o limpiar', () => {
+    httpMock.expectOne('/data/vehiculos.json').flush(MOCK_VEHICULOS);
+
+    const alta = service.guardarVehiculoInscrito(EJEMPLO_INSCRIPCION);
+    expect(alta.vehiculo?.dorsal).toBe('54');
+
+    const actualizacion = service.guardarVehiculoInscrito({
+      ...EJEMPLO_INSCRIPCION,
+      modelo: 'Seat 1430 FU 1800',
+      potencia: '118 CV',
+      pasaporteFiva: 'fiva-1974-099',
+    });
+
+    expect(actualizacion.ok).toBe(true);
+    expect(actualizacion.actualizado).toBe(true);
+    expect(actualizacion.vehiculo?.id).toBe(100);
+    expect(actualizacion.vehiculo?.dorsal).toBe('54');
+    expect(service.vehiculosInscritosLocales().length).toBe(1);
+    expect(service.obtenerPorId(100)?.modelo).toBe('Seat 1430 FU 1800');
+
+    expect(service.eliminarVehiculoInscrito(999)).toBe(false);
+    expect(service.eliminarVehiculoInscrito(100)).toBe(true);
+    expect(service.vehiculosInscritosLocales().length).toBe(0);
+    expect(localStorage.getItem(CLAVE_VEHICULOS_LOCAL_STORAGE)).toBeNull();
+
+    service.guardarVehiculoInscrito(EJEMPLO_INSCRIPCION);
+    expect(service.limpiarVehiculosInscritos()).toBe(true);
+    expect(service.vehiculosInscritosLocales()).toEqual([]);
+    expect(localStorage.getItem(CLAVE_VEHICULOS_LOCAL_STORAGE)).toBeNull();
+  });
+
+  it('debe recuperar de JSON corrupto en localStorage y reportar errores de escritura sin romper el catálogo', () => {
+    httpMock.expectOne('/data/vehiculos.json').flush(MOCK_VEHICULOS);
+
+    localStorage.setItem(CLAVE_VEHICULOS_LOCAL_STORAGE, '{json-corrupto');
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    const servicioRecuperado = TestBed.inject(VehiculoService);
+    const httpRecuperado = TestBed.inject(HttpTestingController);
+    httpRecuperado.expectOne('/data/vehiculos.json').flush(MOCK_VEHICULOS);
+
+    expect(servicioRecuperado.vehiculosInscritosLocales()).toEqual([]);
+    expect(servicioRecuperado.obtenerTodas().length).toBe(3);
+
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Quota exceeded', 'QuotaExceededError');
+    });
+
+    const fallo = servicioRecuperado.guardarVehiculoInscrito(EJEMPLO_INSCRIPCION);
+    expect(fallo.ok).toBe(false);
+    expect(fallo.error).toBeTruthy();
+    expect(servicioRecuperado.vehiculosInscritosLocales()).toEqual([]);
+    httpMock = httpRecuperado;
   });
 });

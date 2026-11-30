@@ -144,6 +144,7 @@ describe('App Routes', () => {
   let httpMock: HttpTestingController;
 
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
@@ -152,6 +153,10 @@ describe('App Routes', () => {
       ],
     }).compileComponents();
     httpMock = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    localStorage.clear();
   });
 
   const responderMocksPendientes = (): void => {
@@ -311,5 +316,53 @@ describe('App Routes', () => {
     responderMocksPendientes();
     harness.detectChanges();
     expect(router.url).toBe('/inicio');
+  });
+
+  it('debe integrar el coche guardado en /inscripcion dentro de /catalogo y /catalogo/:id sin exponer datos privados', async () => {
+    const harness = await RouterTestingHarness.create('/inscripcion');
+    responderMocksPendientes();
+    harness.detectChanges();
+
+    const el = harness.routeNativeElement as HTMLElement;
+    const setInput = (selector: string, valor: string): void => {
+      const input = el.querySelector(selector) as HTMLInputElement;
+      input.value = valor;
+      input.dispatchEvent(new Event('input'));
+    };
+
+    setInput('#inscripcion-piloto', 'Manuel Valdés');
+    setInput('#inscripcion-copiloto', 'Clara Serrano');
+    setInput('#inscripcion-email', 'privado@classicmotor.es');
+    setInput('#inscripcion-telefono', '699112233');
+    setInput('#inscripcion-modelo', 'Renault 8 Gordini');
+    setInput('#inscripcion-anio', '1968');
+    setInput('#inscripcion-potencia', '103 CV');
+    setInput('#inscripcion-fiva', 'FIVA-1968-054');
+
+    const selectCat = el.querySelector('#inscripcion-categoria') as HTMLSelectElement;
+    selectCat.value = 'TURISMO HISTÓRICO';
+    selectCat.dispatchEvent(new Event('change'));
+
+    (el.querySelector('#inscripcion-reglamento') as HTMLInputElement).click();
+    (el.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
+    harness.detectChanges();
+
+    await harness.navigateByUrl('/catalogo');
+    responderMocksPendientes();
+    harness.detectChanges();
+
+    expect(harness.routeNativeElement?.textContent).toContain('Renault 8 Gordini');
+    expect(harness.routeNativeElement?.textContent).toContain('MOSTRANDO 4 DE 4 DORSALES');
+    expect(harness.routeNativeElement?.textContent).not.toContain('privado@classicmotor.es');
+    expect(harness.routeNativeElement?.textContent).not.toContain('699112233');
+
+    await harness.navigateByUrl('/catalogo/100');
+    responderMocksPendientes();
+    harness.detectChanges();
+
+    expect(harness.routeNativeElement?.textContent).toContain('Renault 8 Gordini');
+    expect(harness.routeNativeElement?.textContent).toContain('DORSAL 54');
+    expect(harness.routeNativeElement?.textContent).not.toContain('privado@classicmotor.es');
+    expect(harness.routeNativeElement?.textContent).not.toContain('699112233');
   });
 });

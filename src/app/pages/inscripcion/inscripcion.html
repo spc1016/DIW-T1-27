@@ -11,20 +11,50 @@
         <div class="inscripcion__resguardo" aria-live="polite">
           <div class="inscripcion__cabecera">
             <span class="etiqueta-ed1">RESGUARDO ADMINISTRATIVO</span>
-            <span class="placa-semantica placa-semantica--verde numero-tabular">
-              {{ r.referencia }}
-            </span>
+            <div class="inscripcion__placas">
+              <span class="placa-semantica placa-semantica--verde numero-tabular">
+                {{ r.referencia }}
+              </span>
+              @if (r.guardadoLocal && r.actualizado) {
+                <span class="placa-semantica placa-semantica--cuero">
+                  REGISTRO LOCAL ACTUALIZADO
+                </span>
+              } @else if (r.guardadoLocal) {
+                <span class="placa-semantica placa-semantica--verde"> GUARDADO EN NAVEGADOR </span>
+              } @else {
+                <span class="placa-semantica placa-semantica--burdeos"> SOLO EN SESIÓN </span>
+              }
+            </div>
           </div>
+
+          @if (errorAlmacenamiento(); as err) {
+            <div class="panel-directo inscripcion__aviso-error" role="alert">
+              <p class="etiqueta-ed1">AVISO DE ALMACENAMIENTO LOCAL</p>
+              <p class="inscripcion__texto">{{ err }}</p>
+            </div>
+          }
 
           <h2 class="inscripcion__titulo titulo-cursiva">
             Solicitud registrada en control administrativo
           </h2>
           <p class="inscripcion__texto">
-            Su inscripción ha superado la validación preliminar. Conserve el número de referencia
-            para las verificaciones presenciales en parque cerrado.
+            @if (r.guardadoLocal && r.actualizado) {
+              Los datos de su vehículo han sido actualizados en el almacenamiento local del
+              navegador conservando el dorsal asignado.
+            } @else if (r.guardadoLocal) {
+              Su vehículo ha quedado guardado en el almacenamiento local del navegador y disponible
+              en el parque cerrado del catálogo.
+            } @else {
+              Su inscripción ha superado la validación preliminar en esta sesión. Conserve el número
+              de referencia para las verificaciones presenciales.
+            }
           </p>
 
           <dl class="inscripcion__datos numero-tabular">
+            <div class="inscripcion__dato-fila">
+              <span>DORSAL ASIGNADO</span>
+              <strong>{{ r.dorsal }}</strong>
+            </div>
             <div class="inscripcion__dato-fila">
               <span>PILOTO / COPILOTO</span>
               <strong>{{ r.piloto }} / {{ r.copiloto }}</strong>
@@ -51,7 +81,12 @@
             <button type="button" class="boton boton--secundario" (click)="nuevaInscripcion()">
               Nueva Inscripción
             </button>
-            <a class="boton boton--primario" routerLink="/catalogo">Consultar Parque Cerrado</a>
+            @if (r.vehiculoId !== null) {
+              <a class="boton boton--primario" [routerLink]="['/catalogo', r.vehiculoId]">
+                Ver Ficha en Catálogo
+              </a>
+            }
+            <a class="boton boton--terciario" routerLink="/catalogo">Consultar Parque Cerrado</a>
           </div>
         </div>
       } @else {
@@ -59,6 +94,13 @@
           <span class="etiqueta-ed1">HOJA DE INSCRIPCIÓN · CARNET DE RUTA</span>
           <span class="placa-semantica placa-semantica--cuero">VALIDACIÓN ACTIVA</span>
         </div>
+
+        @if (errorAlmacenamiento(); as err) {
+          <div class="panel-directo inscripcion__aviso-error" role="alert">
+            <p class="etiqueta-ed1">AVISO DE ALMACENAMIENTO LOCAL</p>
+            <p class="inscripcion__texto">{{ err }}</p>
+          </div>
+        }
 
         <form [formGroup]="formulario" (ngSubmit)="enviarInscripcion()" novalidate>
           <div class="inscripcion__campos">
@@ -296,5 +338,69 @@
         </div>
       </div>
     </aside>
+
+    @if (vehiculosGuardados().length > 0) {
+      <section
+        class="marco-sobrio inscripcion__guardados"
+        aria-label="Vehículos guardados en este navegador"
+        aria-live="polite"
+      >
+        <div class="inscripcion__cabecera">
+          <div>
+            <p class="etiqueta-ed1">PARQUE LOCAL · ALMACENAMIENTO DEL NAVEGADOR</p>
+            <h2 class="inscripcion__titulo titulo-cursiva numero-tabular">
+              Vehículos guardados en este navegador ({{ vehiculosGuardados().length }})
+            </h2>
+          </div>
+
+          <button type="button" class="boton boton--alerta" (click)="limpiarVehiculosLocales()">
+            Vaciar registros locales
+          </button>
+        </div>
+
+        <ul class="inscripcion__guardados-lista">
+          @for (coche of vehiculosGuardados(); track coche.id) {
+            <li class="inscripcion__guardado-item">
+              <div class="inscripcion__guardado-info">
+                <span
+                  class="dorsal-circular"
+                  [class.dorsal-circular--burdeos]="coche.tono === 'burdeos'"
+                  [attr.aria-label]="'Dorsal ' + coche.dorsal"
+                >
+                  {{ coche.dorsal }}
+                </span>
+
+                <div class="inscripcion__guardado-meta">
+                  <p class="etiqueta-ed1 numero-tabular">
+                    {{ coche.referencia }} · {{ coche.categoria }}
+                  </p>
+                  <h3 class="inscripcion__guardado-modelo titulo-cursiva">
+                    {{ coche.modelo }} ({{ coche.anio }})
+                  </h3>
+                  <p class="inscripcion__guardado-detalle numero-tabular">
+                    {{ coche.piloto }} / {{ coche.copiloto }} · {{ coche.potencia }} ·
+                    {{ coche.pasaporteFiva }}
+                  </p>
+                </div>
+              </div>
+
+              <div class="inscripcion__guardado-acciones">
+                <a class="boton boton--primario" [routerLink]="['/catalogo', coche.id]">
+                  Ver Ficha
+                </a>
+                <button
+                  type="button"
+                  class="boton boton--terciario"
+                  (click)="eliminarVehiculoLocal(coche.id)"
+                  [attr.aria-label]="'Eliminar inscripción local de ' + coche.modelo"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    }
   </div>
 </section>
