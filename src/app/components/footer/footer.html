@@ -1,0 +1,18 @@
+<footer class="pie">
+  <hr class="filete-cromo" aria-hidden="true" />
+  <div class="pie__contenedor">
+    <p class="pie__texto">
+      Regularidad Clásica, primera edición.
+      <span class="titulo-cursiva">El tiempo exacto, con la elegancia de antes.</span>
+    </p>
+    <nav aria-label="Navegación rápida del pie">
+      <ul class="pie__lista">
+        @for (item of enlacesPrincipales(); track item.id) {
+          <li>
+            <a class="pie__enlace" [routerLink]="item.ruta">{{ item.etiqueta }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</footer>
